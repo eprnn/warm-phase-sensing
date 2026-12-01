@@ -1,0 +1,13 @@
+nu=0: survive=3/5, flags 00=2/5, 11=0
+  conditional Pauli I,X,Y,Z=1,0,0,0
+  surviving off-diagonal multiplier=1; all four matrix units match
+  conditional entropy <= 4/5, coding margin >= 2/25
+nu=1/20: survive=769/1250, flags 00=931/2500, 11=31/2500
+  conditional Pauli I,X,Y,Z=3019/3076,19/3076,19/3076,19/3076
+  surviving off-diagonal multiplier=750/769; all four matrix units match
+  conditional entropy <= 8779/10000, coding margin >= 21/10000
+Fixed generator: one excitation per logical rail pair (phase-blind storage).
+At code rate 1/10, one logical memory qubit reserves 10 rail pairs = 20 wires.
+All physical wires for B blocks = B*b + 2*ceil(k_B/(1/10)).
+These checks establish channel/flag identities and a coding-rate margin;
+they do not prove the asymptotic metrology or code reliability theorem.

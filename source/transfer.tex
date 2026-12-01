@@ -1,0 +1,134 @@
+\section{Transferring assisted phase information to counted wires}
+\label{tr:section}
+
+Fix \(0<p<1/2\) and a positive bath population \(\nu\) at which the
+phase-blind storage rate \(q_p(\nu)\) is positive. We express
+\(q_p(\nu)\) in logical qubits per exposed physical wire, so it
+already includes the two wires in each dual rail. Write
+\(\eta=1-p\). We will show
+\begin{equation}
+ R_p(\nu)\ \ge\
+ \frac{A_p(\nu)}{1+H_2(h_*)/q_p(\nu)},\qquad
+ A_p(\nu)=\frac{4\eta}{p(1+2\sqrt{\nu(1-\nu)})},\qquad
+ h_*=\frac{\sqrt{\nu}}{\sqrt{\nu}+\sqrt{1-\nu}} .
+ \label{tr:rate}
+\end{equation}
+Here \(H_2\) is the binary entropy in bits. In \(R_p\) all sensing
+and memory wires experience the same channel and count in the
+denominator.
+
+\paragraph{Finite assisted blocks.}
+Assisted parallel achievability supplies a sequence of finite blocks
+whose phase information per sensing wire tends to \(A_p(\nu)\)
+\cite{zhoujiang}. For each block of \(b\) sensing wires, choose a pure
+sensor--reference state and a finite terminal measurement attaining
+information \(f_b\). A purification of a mixed preparation can be
+placed on the free reference at this step, with its sensor marginal
+unchanged. The reference may be restricted to the Schmidt support of
+the pure state. For a block specified by its output SLD information,
+take its SLD \(L\) at the nominal phase and fix its finite spectral
+measurement there. For each eigenvalue \(\ell_j\) with spectral
+projector \(P_j\), the SLD equation gives
+\(\dot p_j=\operatorname{Tr}(P_j\dot\rho)=\ell_j p_j\).
+Thus outcomes with \(p_j>0\) supply the full
+\(\sum_j p_j\ell_j^2=\operatorname{Tr}(\rho L^2)\);
+zero-probability outcomes have zero slope at that phase.
+
+Let \(h_b\) denote the mean input ground population of the actual
+sensing wires in the block. The population bound gives
+\begin{equation}
+ \frac{f_b}{b}\ \le\
+ \frac{4\eta}{p}\,
+ \frac{h_b(1-h_b)}{(1-\nu)h_b+\nu(1-h_b)}.
+ \label{tr:population}
+\end{equation}
+On the interior the reciprocal population factor equals
+\((1-\nu)/(1-h_b)+\nu/h_b\). Cauchy--Schwarz minimizes this
+expression uniquely at \(h_*\), and the factor in
+Eq.~\eqref{tr:population} vanishes at both endpoints. Since
+\(f_b/b\to A_p(\nu)\), compactness and uniqueness imply \(h_b\to h_*\).
+For the reference entropy \(S_b\), purity, entropy subadditivity
+and computational dephasing of each sensor give
+\begin{equation}
+ S_b=S(\rho_{\rm sensors})\le\sum_{j=1}^b H_2(h_{b,j})
+ \le b H_2(h_b).
+ \label{tr:entropy}
+\end{equation}
+The entropy estimate uses the marginal of each selected finite input.
+
+\paragraph{Coherent compression and storage.}
+Now fix a single such block and repeat it \(B\) times. For any
+\(\epsilon>0\), the reference typical projector has rank at most
+\(2^{B(S_b+b\epsilon)}\) and mass \(P_B\) with
+\(1-P_B=O(e^{-c_{\rm src} B})\) \cite{schumacher}. This follows
+by a large-deviation bound for the independent self-information
+values of the nonzero reference eigenvalues. Prepare the normalized
+projection of the joint product state on this projector as the
+intended input, with the projected reference packed isometrically
+into \(k_B=\lceil B(S_b+b\epsilon)\rceil\) qubits. Its trace-norm
+distance from the ideal uncompressed product, in the uncompressed
+representation, is \(2\sqrt{1-P_B}\). The projection specifies
+the initial pure state and incurs no success conditioning during
+the experiment.
+
+Choose any physical storage rate \(0<q<q_p(\nu)\). The
+phase-blind code at that rate stores the \(k_B\) qubits in
+\(n_B=2\lceil k_B/(2q)\rceil\) exposed wires, with
+exponentially small decoded error in trace norm even against a
+spectator. The encoded rail space has one excitation per pair, so
+the common phase on the memory acts as a scalar before amplitude
+damping. This holds for its entangled joint input with the sensors.
+Decoder and inverse source isometry act on the reference alone and
+have trace-preserving completions. Their actions commute with the
+sensing-wire unitary and channel. Accordingly, at any phase the
+physical protocol can be evaluated by applying the sensor channel to
+an effective uncompressed input whose trace-norm distance from the
+ideal \(B\)-block input is at most \(\delta_B=O(e^{-cB})\).
+Here \(b,\nu,\epsilon,q\) remain fixed, and the positive source slack
+makes \(n_B\) grow at least linearly in \(B\). The trace bound includes
+all recovery outcomes.
+
+\paragraph{A bounded score controls the information.}
+For the fixed finite block measurement let \(p_j,\dot p_j\) be its
+probability and phase derivative at the nominal phase. Assign
+\(a_j=\dot p_j/p_j\) on the positive support and \(a_j=0\) elsewhere.
+Two-sided smooth nonnegativity gives \(\dot p_j=0\) when \(p_j=0\).
+The scores have a finite bound \(L_b=\max_j|a_j|\). Their mean is
+zero, their variance is \(f_b\), and their mean slope is \(f_b\).
+The assigned scores stay fixed when the parameter varies.
+
+Measure each decoded block with the fixed measurement and sum the
+scores into \(T_B\). For the ideal product experiment its variance
+and slope are both \(Bf_b\). The effective-input error changes the
+nominal mean by at most \(BL_b\delta_B\) and the raw second moment by
+at most \(B^2L_b^2\delta_B\), since \(|T_B|\le BL_b\).
+The resulting variance error is bounded by
+\(B^2L_b^2(\delta_B+\delta_B^2)\). This bound includes all
+cross-block covariances of the actual experiment.
+
+For the phase derivative, subtract the midpoint of the spectral
+interval from the total sensing generator, whose spectral width
+is \(bB\). The commutator with the input error has trace norm at
+most \(bB\delta_B\), by the trace-norm product inequality.
+The sensor channel contracts the trace norm of this Hermitian
+tangent error. Thus the slope error of \(T_B\) is at most
+\(bL_b B^2\delta_B\). The variance and slope errors are \(o(B)\)
+for the fixed block. The usual scalar score inequality for
+classical FI now gives a lower bound
+\((Bf_b+o(B))^2/(Bf_b+o(B))=Bf_b+o(B)\) whenever \(f_b>0\).
+The measurement implements the decoder and then the block
+measurements in the terminal readout, so its score uses all trials.
+This step controls moments and the tangent directly.
+
+\paragraph{Physical count and order of limits.}
+The experiment uses \(Bb+n_B\) physical wires. Taking \(B\to\infty\)
+first gives the rate \( (f_b/b)/[1+(S_b/b+\epsilon)/q]\) as a lower
+bound. Any one finite construction can itself be repeated and padded
+with counted basis-state probes. Independence then gives additive
+classical FI, so the bound also applies to the all-size asymptotic
+rate. Next choose assisted blocks with \(f_b/b\to A_p(\nu)\) and
+use Eq.~\eqref{tr:entropy} and \(h_b\to h_*\). Finally send
+\(\epsilon\downarrow0\) and \(q\uparrow q_p(\nu)\) to obtain
+Eq.~\eqref{tr:rate}. All these steps take place at fixed \(\nu\).
+Only afterward take the cold limit. No uniform error
+exponent in \(\nu\) or in the selected finite block size is required.

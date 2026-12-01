@@ -1,0 +1,107 @@
+\section{Phase information at fixed mean ground population}
+\label{cv:section}
+
+Let \(G=|1\rangle\langle1|\) and encode the phase by \(e^{i\theta G}\)
+before each of \(n\) independent generalized amplitude-damping channels.
+Write \(\eta=1-p\), \(u=p\nu\), and \(d=p(1-\nu)\), with \(0<p,\nu<1\).
+For an arbitrary joint input of the sensors and a passive reference, let
+\(h=n^{-1}\sum_{j=1}^n\langle0|\rho_j|0\rangle\), where \(\rho_j\) is the
+input marginal of sensor \(j\). The output SLD Fisher information satisfies
+\begin{equation}
+ \frac{F_Q}{n}\le B_{p,\nu}(h)
+ :=\frac{4\eta}{p}\frac{h(1-h)}{(1-\nu)h+\nu(1-h)} .
+ \label{cv:population}
+\end{equation}
+The population dependence will control the entropy of the reference in
+blocks approaching the optimal assisted rate.
+
+Use the Stinespring isometry \(V\) in the thermal Kraus
+representation~\cite{khatri}. In a two-dimensional environment sector
+set \(v_0=(\sqrt{1-\nu},\sqrt{\nu\eta})^{\mathrm T}\) and
+\(v_1=(\sqrt{(1-\nu)\eta},\sqrt{\nu})^{\mathrm T}\).
+The remaining orthonormal environment vectors \(e_\uparrow,e_\downarrow\)
+label the two jumps. The columns of \(V\) are
+\[
+ V|0\rangle=|0\rangle v_0+\sqrt{u}\,|1\rangle e_\uparrow,
+ \qquad
+ V|1\rangle=|1\rangle v_1+\sqrt{d}\,|0\rangle e_\downarrow .
+\]
+In particular, \(\|v_0\|^2=1-u\), \(\|v_1\|^2=1-d\), and
+\(v_0^{\mathrm T}v_1=\sqrt{\eta}\). A Hermitian environment generator
+\(H\) gives the isometric representative
+\((I\otimes e^{-i\theta H})Ve^{i\theta G}\).
+At zero phase put \(R=VG-(I\otimes H)V\), \(\alpha=R^\dagger R\),
+and \(\beta=V^\dagger R\). If \(\beta=0\) as an operator, the
+purified \(n\)-wire tangent has zero overlap with the state, and
+its terms differentiated on distinct sites have zero inner product:
+their contraction contains \(V^\dagger R\) on one of those sites.
+Tracing out the environments therefore gives
+\begin{equation}
+ F_Q\le 4\sum_{j=1}^n\operatorname{Tr}(\rho_j\alpha).
+ \label{cv:localgauge}
+\end{equation}
+Purifying a mixed input into a further passive register establishes the
+same inequality. The argument allows arbitrary intersite correlations.
+
+We evaluate the least right-hand side for a diagonal average marginal
+\(\rho_h=\operatorname{diag}(h,1-h)\). The phase rotation on the system
+is intertwined by \(V\) with the same system rotation and an environment
+rotation of charges \(0,0,-1,+1\). Conjugating \(H\) by this environment
+rotation preserves feasibility and the objective
+\(\operatorname{Tr}(\rho_h\alpha)\). Convexity of the squared norm in
+\(H\) permits averaging these gauges, then averaging with their complex
+conjugates in the displayed real representation. It suffices to take a
+real symmetric no-jump block \(D\) and a scalar on each jump sector.
+Both \(\alpha\) and \(\beta\) are then diagonal on the input qubit.
+
+Put \(a=Dv_0\) and \(b=(I-D)v_1\).
+The equations \(\beta_{00}=\beta_{11}=0\) fix the up-jump gauge to
+\(-v_0^{\mathrm T}a/u\) and the down-jump gauge to
+\(1+v_1^{\mathrm T}b/d\). The remaining minimization is
+\begin{align}
+ \min_{a,b}\;&h\left(\|a\|^2+(v_0^{\mathrm T}a)^2/u\right)
+ +(1-h)\left(\|b\|^2+(v_1^{\mathrm T}b)^2/d\right),
+ \nonumber\\[-2pt]
+ &v_1^{\mathrm T}a+v_0^{\mathrm T}b=\sqrt{\eta}.
+ \label{cv:quadratic}
+\end{align}
+The constraint expresses symmetry of \(D\) on the basis \(v_0,v_1\);
+these vectors are independent since \(p\sqrt{\nu(1-\nu)}>0\).
+It is therefore sufficient as well as necessary.
+For \(0<h<1\) the inverse quadratic-form blocks are
+\((I-v_0v_0^{\mathrm T})/h\) and
+\((I-v_1v_1^{\mathrm T})/(1-h)\).
+The squared dual norm of the constraint functional is
+\((1-d-\eta)/h+(1-u-\eta)/(1-h)=u/h+d/(1-h)\).
+Cauchy--Schwarz, with equality at the scaled inverse-form image of
+\((v_1,v_0)\), gives the minimum \(\eta/[u/h+d/(1-h)]\).
+
+For every input with this mean \(h\), use the same minimizing
+charge-preserving gauge on every site. Its diagonal \(\alpha\) sees
+only \(h\) in~\eqref{cv:localgauge}, proving~\eqref{cv:population}.
+At \(h=0,1\) the sensing register is a fixed excitation eigenstate and
+the information vanishes. The gauge minimization is exact for a
+diagonal average marginal. A specified coherent marginal can have a
+smaller gauge minimum.
+
+To calibrate the bound, Theorem~2 and Eq.~(48) of the journal edition (Eq.~(47) of arXiv v3) of~\cite{zhoujiang}
+identify the optimal asymptotic parallel rate with a noiseless passive
+reference as
+\(4\max_{\rho}\min_{H:\beta=0}\operatorname{Tr}(\rho\alpha)\)
+in the linear-scaling case. Feasibility of \(\beta=0\) was established
+above. For each \(\rho\) the diagonal gauge bounds this objective by
+\(B_{p,\nu}(\langle0|\rho|0\rangle)\), including the factor four.
+The corresponding diagonal \(\rho_h\) realizes its gauge minimum
+exactly by~\eqref{cv:quadratic}. Hence the assisted asymptotic value is
+\begin{equation}
+ A_p(\nu)=\max_h B_{p,\nu}(h)
+ =\frac{4\eta}{p(\sqrt{\nu}+\sqrt{1-\nu})^2},
+ \qquad h_*=\frac{\sqrt{\nu}}{\sqrt{\nu}+\sqrt{1-\nu}} .
+ \label{cv:assisted}
+\end{equation}
+Indeed, minimizing \(\nu/h+(1-\nu)/(1-h)\) gives the unique optimizer
+shown. At fixed \(p,\nu\), continuity and uniqueness force the actual
+mean ground populations of finite assisted blocks approaching
+\(A_p(\nu)\) to converge to \(h_*\). The attainability assertion here
+concerns the unconstrained assisted rate. Equation~\eqref{cv:population}
+alone gives no construction at a prescribed population.

@@ -1,0 +1,96 @@
+\section{Phase-blind storage on exposed wires}
+\label{mem:section}
+
+Encode a qubit by \(\lvert0_L\rangle=\lvert01\rangle\) and
+\(\lvert1_L\rangle=\lvert10\rangle\). The common phase acts as a scalar
+on the code because both words have one excitation. This remains true
+when the memory is entangled with the sensors.
+
+Let \(u=p\nu\), \(d=p(1-\nu)\), and \(\eta=1-p\).
+For either input basis word the two independent channels preserve its
+population with probability \((1-u)(1-d)\), exchange the two logical
+words with probability \(ud\), and produce the flags \(00,11\) with
+probabilities \(f_0=d(1-u)\) and \(f_2=u(1-d)\). The logical coherence
+contracts by \(\eta\), since each physical coherence contracts by
+\(\sqrt{\eta}\). These matrix-unit actions give the unnormalized
+one-excitation output on an arbitrary logical operator \(X\) as
+\[
+  \eta X+ud\,I\operatorname{tr}X,\qquad
+  s=\eta+2ud,\qquad f_0+f_2=1-s .
+\]
+On a joint logical and reference state, the replacement term and the
+two flags carry the original reference marginal. Thus the flag
+probabilities are independent of the encoded state. The accepted
+channel is depolarization with contraction \(\lambda=\eta/s\) and
+Pauli probabilities
+\[
+  w=\tfrac14(1+3\lambda,1-\lambda,1-\lambda,1-\lambda).
+\]
+At readout, replace each failed cell by a maximally mixed qubit and
+retain its flag. This replacement is a uniform random Pauli channel
+on that cell, including on entangled inputs. The result is a flagged
+Pauli channel with independent, identically distributed flag and
+Pauli labels \((F,E)\) across pairs. With base-two entropy, set
+\begin{equation}
+  H=H(E\mid F)=sH_4(w)+2(1-s),\qquad
+  q_p(\nu)=\frac{1-H}{2}.
+  \label{mem:rate}
+\end{equation}
+Here \(q_p(\nu)\) is the hashing expression per exposed physical wire,
+since each pair costs two wires. Positive rates below it are achievable
+as follows.
+
+\paragraph{Finite coding error.}
+Use a random stabilizer code on \(m\) logical pairs encoding \(k\)
+qubits \cite{hamada}. In the binary symplectic representation of Pauli
+labels modulo phase, choose a uniform isotropic subspace \(T\) of
+dimension \(m-k\). Its generators define the syndrome by symplectic
+pairing. Two distinct Pauli strings have equal syndrome precisely when
+their difference lies in \(T^\perp\). Each nonzero vector extends to a
+symplectic basis, so by symmetry and \(\dim T^\perp=m+k\) the collision
+probability is
+\((2^{m+k}-1)/(2^{2m}-1)\le 2^{-(m-k)}\) for each nonzero difference.
+
+For every received flag string \(f^m\) keep the candidate errors satisfying
+\(-\log_2\Pr(E^m=e^m\mid F^m=f^m)\le m(H+\delta)\).
+There are at most \(2^{m(H+\delta)}\) such errors because their
+conditional probabilities sum to at most one. At fixed bath population,
+Chernoff's inequality bounds the probability that the true error falls
+outside the list by \(e^{-c_\delta m}\), with \(c_\delta>0\). Indeed the
+summands are independent, have mean \(H\), and are bounded on the
+positive-probability support. Correct a unique matching syndrome, and
+use any syndrome-consistent correction otherwise. Averaging the collision
+union bound over codes gives a deterministic code whose nonidentity
+logical Pauli probability satisfies
+\begin{equation}
+  \epsilon_m\le e^{-c_\delta m}
+     +2^{-m(1-k/m-H-\delta)}.
+  \label{mem:error}
+\end{equation}
+For fixed \(k/m<1-H\) choose \(\delta>0\) smaller than the rate gap.
+Both terms decay exponentially. Syndrome correction returns every
+branch to the code space. The resulting logical Pauli channel has
+entanglement fidelity at least \(1-\epsilon_m\) and diamond distance
+from the identity at most \(2\epsilon_m\), uniformly over logical inputs
+and their references. Encoding precedes the only exposure. The
+decoder and subsequent readout can be composed into a single terminal
+measurement on the physical outputs.
+
+As \(\nu\downarrow0\), \(s\to1-p\) and \(w\to(1,0,0,0)\), so
+\(q_p(\nu)\to(1-2p)/2\). For each fixed \(p<1/2\), this gives a positive
+rate bounded away from zero sufficiently near the cold bath. At
+\(p=2/5,\nu=1/20\), the exact probabilities are
+\(s=769/1250\), \(f_0=931/2500\), \(f_2=31/2500\), and
+\(w=(3019,19,19,19)/3076\). Equation~\eqref{mem:rate} gives
+\(q_{2/5}(1/20)>0.06522\) qubits per exposed wire.
+
+The unassisted rate of this rail interface is bounded above by the cold
+qubit erasure capacity \(\max(0,1-2p)\) per pair \cite{erasure,erasureconverse}.
+To simulate the warm interface, keep a cold success, and send a cold
+erasure to an accepted maximally mixed qubit or the two flags with
+probabilities \(2ud/p,f_0/p,f_2/p\). They sum to one, and merging the
+accepted branches gives the warm map above. Hence for \(p\ge1/2\) this
+rail interface has zero unassisted storage capacity. The physical
+generalized amplitude-damping channel is also antidegradable in that
+range \cite{khatri}. These storage statements concern reliable
+transmission and do not bound phase-specific sensing at that boundary.
