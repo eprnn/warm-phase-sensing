@@ -1,0 +1,40 @@
+\section{Terminal readout of squeezed pairs at fixed bath population}
+\label{pairs:section}
+Encode one logical qubit as \(\lvert 0_L\rangle=\lvert00\rangle\), \(\lvert 1_L\rangle=\lvert11\rangle\). Both qubits see the same phase and independent thermal damping. Arieli, Retzker and Gefen use this code with continuous parity monitoring during frequency estimation~\cite[Supplemental Material, Sec.~IV]{arieli}. Here there is a single terminal readout, with every outcome retained. We squeeze across logical pairs, extending the independent-block phase-covariant setting of weighted cat states~\cite{catnoise}.
+
+\paragraph{Exact moments.}
+Let \(u=p\nu\), \(d=p(1-\nu)\) and \(\eta=1-p\). On each exposed pair, measure \(S=Y_L/2\) in the even subspace and score both odd outcomes zero. The two even outcomes have scores \(\pm1/2\). The two-wire phase gap is two. At \(\theta=0\) the two-qubit adjoint channel pulled back to the input code gives
+\begin{equation}
+ \mathcal E_0^\dagger(S)\big|_L=\eta Y_L/2,\qquad
+ \left.\partial_\theta\mathcal E_\theta^\dagger(S)\right|_{0,L}=\eta X_L,\qquad
+ \mathcal E_0^\dagger(S^2)\big|_L=\tfrac14\operatorname{diag}(e_0,e_1),
+ \label{pairs:pullback}
+\end{equation}
+Each single-qubit off-diagonal matrix unit contracts by \(\sqrt\eta\). The even probabilities \(e_0=(1-u)^2+u^2\) and \(e_1=(1-d)^2+d^2\) include silent double flips back into the measured span.
+
+For \(M\) logical sites, let \(J_a=\frac12\sum_{j=1}^M\sigma_{a,j}\) for \(a=x,y,z\), and let \(z\) be the mean logical population of \(\lvert1_L\rangle\). For the summed score \(S_{\mathrm{tot}}=\sum_j S_j\), the slope \(t=\left.\partial_\theta\langle S_{\mathrm{tot}}\rangle\right|_0\) and variance \(v=\operatorname{Var}_0(S_{\mathrm{tot}})\) obey
+\begin{equation}
+ t=2\eta\langle J_x\rangle,\qquad
+ v=\eta^2\operatorname{Var}(J_y)+\tfrac M4[(1-z)e_0+ze_1-\eta^2].
+ \label{pairs:moments}
+\end{equation}
+The spin moments refer to the logical input. Independent channels pull each cross moment back to a product of first moments, even for an entangled input. By Cauchy--Schwarz, the sum distribution has Fisher information at least \(t^2/v\), hence at least \(t^2/(2Mv)\) per exposed qubit.
+
+\paragraph{Squeezing limit and finite preparation.}
+Put \(A=e_0-\eta^2\), \(B=e_1-\eta^2\). Positivity of the average one-site state gives \(\lvert\langle J_x\rangle\rvert\le M\sqrt{z(1-z)}\). If the polarization reaches this value asymptotically while \(\operatorname{Var}(J_y)=o(M)\), Eq.~\eqref{pairs:moments} gives the limiting score bound \(8\eta^2 z(1-z)/[A(1-z)+Bz]\). The reciprocal population factor is \(A/z+B/(1-z)\). Cauchy--Schwarz gives the maximum
+\begin{equation}
+ \frac{8\eta^2}{(\sqrt A+\sqrt B)^2},\qquad z=\frac{\sqrt A}{\sqrt A+\sqrt B}.
+ \label{pairs:limit}
+\end{equation}
+At \(p=2/5\) and \(\nu=1/20\), \(A=751/1250\) and \(B=211/1250\), giving \(3600/(\sqrt{751}+\sqrt{211})^2=2.047614775\ldots\) per physical qubit for this signed-score bound.
+
+To specify the squeezing, prepare \(\lvert+\rangle^{\otimes M}\) on the logical sites and apply the one-axis twist \(\exp(-i\mu J_z^2/2)\)~\cite{kitagawa}. Rotate about \(x\) to align the smaller covariance axis in the \(yz\) plane with \(y\), then rotate by \(\alpha\) about \(y\) toward \(\lvert1_L\rangle\). Encode the resulting logical state into physical pairs. For direct evaluation, the polarization \(r=2\langle J_x\rangle/M\), variances \(V_y,V_z\), and symmetrized covariance \(C_{yz}\) before the axis rotation are
+\begin{align}
+ r&=\cos^{M-1}(\mu/2),\qquad V_z=M/4,\nonumber\\
+ V_y&=M/4+\tfrac{M(M-1)}8[1-\cos^{M-2}\mu],\qquad
+ C_{yz}=\tfrac{M(M-1)}4\sin(\mu/2)\cos^{M-2}(\mu/2).
+ \label{pairs:twist}
+\end{align}
+The smaller covariance eigenvalue \(V\) remains the variance of \(J_y\) after the tilt. With \(\mu=M^{-5/6}\), \(r\to1\), \(V_y/V_z\sim M^2\mu^2/4\) and \(C_{yz}/V_z\sim M\mu/2\). Thus the direction \(J_z-(C_{yz}/V_y)J_y\) has variance \(V_z-C_{yz}^2/V_y=o(M)\), which also bounds \(V\) after normalization.
+
+For a finite example choose \(M=10{,}000\), \(\mu=1/600\) and \(\sin\alpha=1/4\), with \(0<\alpha<\pi/2\). With the same bath, \(z=(1+r\sin\alpha)/2\) and \(t=M\eta r\cos\alpha\). Substituting \(V=[V_y+V_z-\sqrt{(V_y-V_z)^2+4C_{yz}^2}]/2\) into Eq.~\eqref{pairs:moments} gives \(t=5789.34021888\ldots\), \(v=840.07662125\ldots\), and the certified bound \(t^2/(20{,}000\,v)>1.99484\) per physical qubit. This exceeds the one-wire squeezed-spin rate \(\eta/p=1.5\). For comparison, the charged-reference lower bound in Eq.~\eqref{bc:rate} evaluates to about \(1.348\) per wire at this bath. At the same \(p\) with \(\nu\downarrow0\), Eq.~\eqref{bc:rate} approaches \(6\) and Eq.~\eqref{pairs:limit} approaches \(2\). The ordering of these two guarantees therefore reverses between the cold limit and this bath population. The pair bounds apply to the summed score at the known operating phase, with ideal preparation and measurements. The full likelihood may contain more information. The example uses no experimental data.

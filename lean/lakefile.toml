@@ -1,0 +1,39 @@
+name = "warm_phase_sensing"
+version = "0.1.0"
+defaultTargets = ["OneSiteSLD", "BumpRisk", "CoveringRisk", "AssistedBiasEntropy", "BathSpectrum", "Attain", "ListRisk", "FiniteFisher", "ListRiskQFI"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "OneSiteSLD"
+
+[[lean_lib]]
+name = "BumpRisk"
+
+[[lean_lib]]
+name = "CoveringRisk"
+
+[[lean_lib]]
+name = "AssistedBiasEntropy"
+
+[[lean_lib]]
+name = "BathSpectrum"
+
+[[lean_lib]]
+name = "Attain"
+
+[[lean_lib]]
+name = "MetrologyCore"
+globs = ["MetrologyCore.+"]
+
+[[lean_lib]]
+name = "ListRisk"
+
+[[lean_lib]]
+name = "FiniteFisher"
+
+[[lean_lib]]
+name = "ListRiskQFI"

@@ -1,0 +1,237 @@
+\section{Replacing an assisted reference by a list of words}
+\label{bc:section}
+
+The reference in an assisted experiment need only preserve one local phase
+measurement. We construct a replacement probe whose reference dimension
+is controlled by the information acquired by the sensing bath about the
+input word. Write \(\omega_0,\omega_1\) for the complementary states on
+input \(0,1\), including a purification of the thermal randomness, and set
+\[
+ \chi_\nu(h)=S\bigl(h\omega_0+(1-h)\omega_1\bigr)
+             -hS(\omega_0)-(1-h)S(\omega_1).
+\]
+Entropies and coding rates in this section use logarithms to base two.
+For any fixed \(0<p<1/2\) and \(0<\nu<1/2\) for which the storage rate
+\(q_p(\nu)\) in Eq.~\eqref{mem:rate} is positive, we prove
+\begin{equation}
+ \frac{A_p(\nu)}{1+\chi_\nu(h_*)/q_p(\nu)}
+       \ \le\ R_p(\nu)\ \le\ A_p(\nu).
+ \label{bc:rate}
+\end{equation}
+The right inequality follows from Eq.~\eqref{cv:assisted}, since
+granting a passive noiseless reference enlarges the class of experiments.
+
+\paragraph{Recovering the assisted measurement.}
+Choose finite assisted blocks of \(b\) sensing wires with attainable
+information \(f_b\) such that \(f_b/b\to A_p(\nu)\)~\cite{zhoujiang}.
+Purify any preparation randomness on the provisional ideal reference.
+A pure input can be written
+\[
+ \sum_z\sqrt{P(z)}\,|z\rangle|a_z\rangle,\qquad z\in\{0,1\}^b ,
+\]
+where the ancillary vectors are normalized on the support of \(P\).
+To simulate its measurement, prepare the word-labeled input
+\[\sum_z\sqrt{P(z)}\,|z\rangle|z\rangle.\]
+At readout apply the isometry
+\(|z\rangle\mapsto |z\rangle|a_z\rangle\) to its label and measure the
+first register in the binary Fourier basis. Each result \(s\) has
+probability \(2^{-b}\). Conditional on \(s\), the state of the sensors
+and the second register is the original output conjugated on the sensors
+by \(Z^s=\bigotimes_i Z^{s_i}\): the Fourier character contributes
+\((-1)^{s\cdot z}\) to the input amplitude and independent thermal damping
+commutes with each \(Z\) conjugation. Applying \(Z^s\) and forgetting
+\(s\) recovers the original output for every phase. This terminal channel
+gives the word-labeled probe access to at least \(f_b\). Its receiver
+may have strictly more information before the recovery is applied.
+
+Let \(h_i=\Pr(Z_i=0)\) under \(P\), where \(Z_i\) here denotes the
+input bit, and \(h_b=b^{-1}\sum_i h_i\). Equations~\eqref{cv:population}
+and \eqref{cv:assisted} give \(f_b/b\le B_{p,\nu}(h_b)\le A_p(\nu)\).
+The unique maximizer of the continuous function \(B_{p,\nu}\) is
+\(h_*\), so \(h_b\to h_*\) at this fixed bath population.
+
+\paragraph{The phase observable as a count-estimation risk.}
+Consider any finite coherent list with entry probabilities \(p_j\),
+words \(z_j\), and orthogonal labels \(|j\rangle\). Different entries
+may carry the same word. Put \(k_j=|z_j|\) and
+\(\omega_{z_j}=\bigotimes_i\omega_{(z_j)_i}\).
+The receiver QFI of this list satisfies
+\begin{equation}
+ \frac14 F_Q=\min_{H=H^\dagger}
+ \sum_j p_j\operatorname{Tr}\!\left[\omega_{z_j}(k_j I-H)^2\right].
+ \label{bc:risk}
+\end{equation}
+Here \(H\) acts on the entire sensing bath. Equation~\eqref{bc:risk}
+is a finite-dimensional instance of the complementary description of
+metrological information~\cite{faist}. To see the equality including
+kernels, move the phase to the label generator \(K|j\rangle=k_j|j\rangle\).
+Write the coefficients of a receiver--bath purification as a rectangular
+matrix \(W\), so the receiver state is \(WW^\dagger\).
+In Schmidt bases \(W_{ij}=\sqrt{\lambda_i}\delta_{ij}\) on the paired
+support. The receiver SLD on the orbit has entries
+\(L_{ij}=2i(\lambda_j-\lambda_i)K_{ij}/(\lambda_i+\lambda_j)\)
+when the denominator is positive and zero otherwise. Extend the eigenvalue
+list by zeros on the receiver kernel. On the paired bath support set
+\[
+ J_{ij}=\frac{2\sqrt{\lambda_i\lambda_j}}{\lambda_i+\lambda_j}K_{ij},
+\]
+and set \(J=0\) on the remaining bath coordinates. This Hermitian
+matrix satisfies \(iKW-iWJ=LW/2\), also for receiver rows in the kernel.
+The latter residual is orthogonal, in the real Hilbert--Schmidt inner
+product, to \(iWH'\) for every Hermitian \(H'\), since
+\(\operatorname{Tr}(W^\dagger LW H')\) is real. Hence the least squared
+residual is \(\operatorname{Tr}(WW^\dagger L^2)/4=F_Q/4\).
+Right multiplication of \(W\) represents the transpose of a bath
+observable; transposition is a bijection on Hermitian matrices.
+Expanding the squared residual in the original orthogonal list labels
+gives Eq.~\eqref{bc:risk}.
+
+An arbitrary bath measurement with real estimates has second moment
+operator at least the square of its first moment operator, by dilation
+of the measurement to a projective measurement. Conversely the spectral
+measurement of \(H\) realizes its quadratic risk. Thus the same minimum
+is obtained over measurements and estimates. Estimates may be clipped to
+the interval of possible counts, since this decreases squared error
+pointwise. In particular a finite spectral measurement suffices. The bath
+in this identity is used to calculate the information of the receiver;
+the experimental measurement will act only on receiver outputs.
+
+\paragraph{Covering repeated blocks at each count.}
+Repeat the word-labeled \(b\)-wire block independently \(T\) times. Within
+one block write \(P_k=\Pr(|z|=k)\). For \(P_k>0\), define
+\[
+ \tau_k=\sum_{|z|=k}P(z\mid k)\omega_z,\qquad
+ \chi_k=S(\tau_k)-\sum_{|z|=k}P(z\mid k)S(\omega_z),\qquad
+ C_b=\sum_{k:P_k>0}P_k\chi_k .
+\]
+The word distribution within a shell can be arbitrary. The entropy chain
+rule gives \(C_b\le S(\sum_zP(z)\omega_z)-\sum_zP(z)S(\omega_z)\):
+the difference is the nonnegative Holevo information of
+\(k\mapsto\tau_k\). Subadditivity on the mean bath state and additivity
+on each product \(\omega_z\) bound the right side by
+\(\sum_{i=1}^b\chi_\nu(h_i)\). Concavity in the input prior yields
+\begin{equation}
+ C_b\le b\chi_\nu(h_b).
+ \label{bc:conditional}
+\end{equation}
+
+Fix \(\gamma>0\) in bits per block. Condition on the \emph{ordered}
+vector of block counts and group positions having the same count \(k\).
+In a group of size \(m\), the words are independent with the common law
+\(P(\cdot\mid k)\) and the target bath state is exactly \(\tau_k^{\otimes m}\).
+The i.i.d.\ direct soft-covering bound of Cheng and Gao
+\cite[Prop.~3, Eq.~(3.8)]{chenggao} gives a list of
+\(\lceil2^{m(\chi_k+\gamma)}\rceil\) word sequences whose uniform mean bath
+state is within \(2^{-c_km}\) of this target in half trace norm, for some
+\(c_k>0\). Indeed the expectation over independently sampled list entries
+obeys this bound above the Holevo rate, so a deterministic list exists.
+Restrict to the support of \(\tau_k\) if it is singular.
+For a point mass, in particular either endpoint shell \(k=0,b\), one
+entry gives exactly the target. More generally, if \(\chi_k=0\), all
+positive-probability letters have the same bath state by the relative
+entropy formula for Holevo information. Such groups have zero covering
+error with one entry. Only finitely many groups with positive
+\(\chi_k\) remain at fixed \(b\), so a common positive exponent suffices
+whenever this set is nonempty.
+
+Write \(m_k\) for the multiplicities in a count vector. Choose a fixed
+neighborhood of \((P_k)_k\) small enough that throughout it
+\(m_k/T\ge P_k/2\) and \(\sum_k(m_k/T)\chi_k\le C_b+\gamma\).
+For a vector in this neighborhood take the Cartesian product of the
+group lists and restore the original ordering of positions.
+Telescoping the tensor products bounds the conditional half trace
+distance by \(\sum_k2^{-c_k m_k}\). The product list has log size at
+most \(T(C_b+2\gamma)+b+1\). Vectors outside the neighborhood have
+exponentially small total probability by finite-alphabet concentration
+for \(T\) independent block counts. For each such vector choose one
+admissible tuple of words. Retain its \emph{entire} count-vector probability.
+
+Construct a pure probe from these lists. Give each indexed entry an
+orthogonal label and squared amplitude equal to its count-vector
+probability divided by its list size. Duplicate words retain separate
+labels. The required label dimension \(D_T\) satisfies
+\[
+ \log_2 D_T\le T\,[\log_2(b+1)+C_b+2\gamma]+b+1 .
+\]
+The first term inside the brackets pays for the ordered count vector.
+The half trace distance \(d_T\) between the original and replacement
+joint states of the classical count vector and the quantum bath is
+the average of the conditional distances, with
+\(d_T=\tfrac12\|\Omega_{\rm list}-\Omega_{\rm full}\|_1\). It decays exponentially in
+\(T\), including the probability of the exceptional vectors.
+For any bath measurement estimate the total count in \([0,bT]\), using
+only the bath outcome. Its loss is between zero and \((bT)^2\), so
+the change in risk is at most \((bT)^2d_T\). Taking the infimum preserves
+this bound. The original \(T\) blocks admit the product of the recovered
+assisted measurements. By Eq.~\eqref{bc:risk} the ideal QFI \(I_{b,T}\)
+of the replacement probe consequently obeys
+\begin{equation}
+ I_{b,T}\ge T f_b-4(bT)^2d_T .
+ \label{bc:transfer}
+\end{equation}
+
+\paragraph{One parallel exposure, including the memory.}
+Fix \(b,T\) and repeat this finite replacement probe \(U\) times.
+Encode its \(D_T^U\)-dimensional label into the dual rails of
+Sec.~\ref{mem:section} at a fixed rate \(0<q'<q_p(\nu)\).
+The memory uses \(U\log_2 D_T/q'+o(U)\) physical wires, with integer
+dimensions and pair counts rounded up. Every encoded component has one
+excitation per pair; the common phase on the whole memory is therefore
+scalar even when it is entangled with the sensors. The original assisted
+register and Fourier measurement record need no physical storage.
+For the decoded joint input write
+\(e_U=\|\rho_{\rm decoded}-\rho_{\rm ideal}\|_1\), using the full trace norm.
+Equation~\eqref{mem:error} bounds \(e_U\) by \(2\epsilon_m\),
+including uncorrectable syndromes.
+There is no conditioning of the data on decoder success.
+
+Choose a finite SLD measurement of one ideal replacement probe at the
+nominal phase and keep it fixed when varying the phase. For SLD
+eigenvectors \(L|e_j\rangle=\ell_j|e_j\rangle\) and outcome probabilities
+\(p_j=\langle e_j|\rho|e_j\rangle\), the SLD equation gives
+\(\dot p_j=\langle e_j|(L\rho+\rho L)/2|e_j\rangle=\ell_j p_j\).
+Assign score \(\ell_j\) on positive-probability outcomes and zero on the
+others. Every outcome is retained. The squared-score mean and the
+score slope both equal \(\sum_j p_j\ell_j^2=\operatorname{Tr}(\rho L^2)=I_{b,T}\),
+including at a rank-deficient state. The mean is zero, so the variance
+also equals \(I_{b,T}\); the fixed scores have a finite bound \(M_{b,T}\). Sum the scores
+on the \(U\) decoded probes. The memory map commutes with the independent
+sensor channel and can be evaluated before the sensor phase. For the
+centered total sensor generator of norm \(UbT/2\), the commutator
+bounds the trace-norm derivative error by \(UbT e_U\). Thus the summed
+score has slope error at most \(U^2bT M_{b,T}e_U\), and variance error
+at most \(U^2M_{b,T}^2(e_U+e_U^2)\). Both are \(o(U)\) at this fixed
+block size. Classical Cauchy--Schwarz bounds the actual information
+below by the squared slope divided by the variance; for positive
+\(I_{b,T}\) this gives \(U I_{b,T}-o(U)\).
+
+First take \(U\to\infty\), then \(T\to\infty\) at fixed \(b\).
+Equations~\eqref{bc:conditional} and \eqref{bc:transfer} give
+\[
+ R_p(\nu)\ge
+ \frac{f_b/b}{1+
+  [\,\chi_\nu(h_b)+(\log_2(b+1)+2\gamma)/b\,]/q'} .
+\]
+Repeating a finite experiment and padding with counted idle probes
+permits arbitrary wire budgets in the asymptote. Now take \(b\) along
+the assisted sequence. The count-vector overhead vanishes and
+\(\chi_\nu(h_b)\to\chi_\nu(h_*)\) by finite-dimensional entropy
+continuity. Taking \(q'\uparrow q_p(\nu)\) gives Eq.~\eqref{bc:rate}.
+All these limits hold at fixed bath population. No uniform exponent for
+rare block counts, decoder failure or finite measurement scores is required.
+
+\paragraph{Recovering the cold reference value.}
+The same construction also gives an independent route to the cold reference
+value used in Theorem~\ref{main}. At \(\nu=0\) the minimal environment has
+a no-jump and a down-jump sector. Charge averaging in the optimization
+of Sec.~\ref{cv:section} makes the gauge diagonal for a diagonal input
+marginal. The constraint \(\beta=0\) then forces its two entries to
+be \(0\) and \(1/p\), giving \(\alpha=\operatorname{diag}(0,\eta/p)\).
+The parallel assisted formula therefore has value \(4\eta/p\), and the
+same feasible gauge bounds the information of every block with mean
+ground fraction \(h_b\) by \(4b(1-h_b)\eta/p\). Along a sequence
+attaining the assisted rate, \(h_b\to0\). At this fixed cold bath
+\(\chi_0(h_b)\to0\) by entropy continuity, while
+\(q_p(0)=(1-2p)/2>0\). Applying the count and coding bounds above at
+each finite block gives \(R_p(0)=4\eta/p\), in agreement
+with~\cite{pirinen}.

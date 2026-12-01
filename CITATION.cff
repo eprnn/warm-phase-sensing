@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "Please cite the archived preprint."
-title: "The cold-limit exponent for parallel phase sensing in a thermal bath"
+title: "Square-root thermal loss in parallel phase sensing with fully exposed probes"
 authors:
   - family-names: Pirinen
     given-names: Erno
 date-released: 2026-12-01
-version: 1.0.0
-doi: 10.5281/zenodo.24726867
+version: 2.0.0
+doi: 10.5281/zenodo.24730259
 repository-code: https://github.com/eprnn/warm-phase-sensing

@@ -29,8 +29,7 @@ def certify_order():
     # -e log2(e) <= log2(160)/160 < 8/160.
     assert 160 < 2**8
     entropy_ceiling = Fraction(3, 80) + 3 * Fraction(8, 160)
-    # q = s - 1/2 - s H4/2. With q > 0 and H2 >= 0,
-    # upper - lower = (1 - lower) H2/(q + H2) >= 0.
+    # q = s - 1/2 - s H4/2. Nonnegative Holevo information then orders the bounds.
     q_floor = eta - Fraction(1, 2) - Fraction(5, 8) * entropy_ceiling / 2
     assert q_floor == Fraction(53, 1280) > 0
     return q_floor
@@ -44,10 +43,18 @@ def bounds(nu):
     weights = np.stack((1 - 3 * error, error, error, error))
     q = s - 0.5 - s * entropy(weights, axis=0) / 2
     h_star = np.sqrt(nu) / (np.sqrt(nu) + np.sqrt(1 - nu))
-    h2 = entropy(np.stack((h_star, 1 - h_star)), axis=0)
+    u, d = p * nu, p * (1 - nu)
+    flag_up, flag_down = h_star * u, (1 - h_star) * d
+    trace = 1 - flag_up - flag_down
+    det = h_star * (1 - h_star) * u * d
+    large = (trace + np.sqrt(trace**2 - 4 * det)) / 2
+    small = det / large
+    chi = (entropy(np.stack((flag_up, flag_down, small, large)), axis=0)
+           - h_star * entropy(np.stack((u, 1 - u)), axis=0)
+           - (1 - h_star) * entropy(np.stack((d, 1 - d)), axis=0))
     t = 2 * np.sqrt(nu * (1 - nu))
     lower = t / (1 + t)
-    upper = lower + (1 - lower) * h2 / (q + h2)
+    upper = lower + (1 - lower) * chi / (q + chi)
     return lower, upper, q
 
 
@@ -83,12 +90,12 @@ def main():
     ax.set_axisbelow(True)
     ax.text(0.035, 0.94, r"$p=0.4$", transform=ax.transAxes, ha="left", va="top")
 
-    for label, fn, index, displacement, color, vertical in [
-        ("Achievability upper bound", upper, 1320, (1, -7), upper_color, "top"),
-        ("Converse lower bound", lower, 2700, (1, -7), lower_color, "top"),
+    for label, fn, index, displacement, color, vertical, horizontal in [
+        ("Achievability upper bound", upper, 3100, (0, 5), upper_color, "bottom", "right"),
+        ("Converse lower bound", lower, 2700, (1, -7), lower_color, "top", "left"),
     ]:
         ax.annotate(label, (nu[index], fn[index]), xytext=displacement,
-                    textcoords="offset points", color=color, va=vertical)
+                    textcoords="offset points", color=color, va=vertical, ha=horizontal)
     output = Path(__file__).with_name("deficit.pdf")
     fig.savefig(output, metadata={"Title": "Analytic normalized loss bounds at p = 0.4",
                                   "CreationDate": None, "ModDate": None})

@@ -1,4 +1,4 @@
-"""Exact matrix-unit check of the counted logical memory channel in S."""
+"""Exact matrix-unit check of the counted logical memory channel for dual-rail storage."""
 from collections import defaultdict
 from fractions import Fraction as Q
 from itertools import product

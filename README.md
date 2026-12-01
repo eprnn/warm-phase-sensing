@@ -1,34 +1,26 @@
-# The cold-limit exponent for parallel phase sensing in a thermal bath
+# Square-root thermal loss in parallel phase sensing with fully exposed probes
 
-Erno Pirinen · 1 December 2026 · v1.0.0
+Erno Pirinen · 1 December 2026 · Edition 2.0.0
 
-This preprint studies local phase estimation with one parallel layer of generalized amplitude damping at fixed relaxation probability `p` in the range `0 < p < 1/2`. Every physical qubit is exposed and counted, including the wires used for quantum memory. The paper proves that the relative loss in optimal Fisher information per qubit has logarithmic slope 1/2 as the bath population approaches zero. The upper and lower bounds on that loss differ by a logarithmic factor.
+A small excited population in a thermal bath reduces the optimal local phase Fisher information per exposed qubit by a fraction of order √ν. This holds for every fixed total relaxation probability between zero and one half, with the wire-number limit taken first. The proof counts every wire that carries the phase reference and retains all terminal outcomes. The exact leading coefficient is open.
 
-- [Preprint PDF](warm-phase-sensing.pdf)
-- [Source and checks archive](warm-phase-sensing-source-and-checks.zip)
-- [Zenodo edition DOI](https://doi.org/10.5281/zenodo.24726867)
-- [GitHub release v1.0.0](https://github.com/eprnn/warm-phase-sensing/releases/tag/v1.0.0)
+- [Read the paper](warm-phase-sensing.pdf)
+- [Cite this edition](https://doi.org/10.5281/zenodo.24730259)
+- [All editions on Zenodo](https://doi.org/10.5281/zenodo.24726866)
+- [Versioned source, PDF and verification archive](https://github.com/eprnn/warm-phase-sensing/releases/tag/v2.0.0)
 
-## Verify the release
+## Reproduce the results
 
-From the repository root, run the file integrity check and the Python standard-library replay.
+The paper uses a mathematical channel model. It includes a separate 20,000-qubit example with an interval-certified lower bound for a specified terminal measurement.
+
+1. Check the files with `sha256sum -c SHA256SUMS`.
+2. Run `python3 -m venv .venv`, install the interval library with `.venv/bin/pip install -r checks/requirements.txt`, and run `.venv/bin/python verify.py`. The two standard-library calculations and the 220-bit Arb interval calculation are checked against the supplied reference output. See [numerical checks](checks/README.md).
+3. Rebuild the formal supplement with Lean 4.24.0 and the pinned Mathlib revision using the [Lean project instructions](lean/README.md). [The strict replay](lean/CHECKED.txt) reports the source hashes and axiom dependencies. The supplement covers selected finite-matrix, statistical and limit statements. The manuscript supplies the physical coding and asymptotic achievability proofs.
+4. To rebuild the PDF, run the following command from this directory with Tectonic 0.17.0. The figure is supplied as a vector PDF; the plotting source is `source/figure.py`. The archive contains the compiled paper for comparison.
 
 ```sh
+TZ=UTC FORCE_SOURCE_DATE=1 SOURCE_DATE_EPOCH=1796155200 tectonic --outdir . source/warm-phase-sensing.tex
 sha256sum -c SHA256SUMS
-python3 -I -B checks/verify.py | diff -u checks/EXPECTED.txt -
 ```
 
-The Python check verifies the dual-rail channel on all four logical matrix units, the retained and erased probabilities, and the hashing-rate calibration at the specified cases. The cold-limit exponent follows from the analytical proof in the paper.
-
-## Build the paper
-
-The repository includes the LaTeX source and the vector figure used for typesetting. Build with Tectonic.
-
-```sh
-(cd source && TZ=UTC SOURCE_DATE_EPOCH=1796148043 FORCE_SOURCE_DATE=1 tectonic warm-phase-sensing.tex)
-sha256sum source/warm-phase-sensing.pdf
-```
-
-The command reproduced the release PDF byte for byte with Tectonic 0.17.0. Compare its SHA-256 with the entry for `warm-phase-sensing.pdf` in `SHA256SUMS`. Add `-C` to build offline with a populated bundle cache. To regenerate the vector figure separately, run `python3 source/figure.py` from the repository root with NumPy and Matplotlib installed. This writes `source/deficit.pdf`.
-
-See [RIGHTS.md](RIGHTS.md) for the rights terms.
+The [first edition](https://doi.org/10.5281/zenodo.24726867) proved the logarithmic slope of the deficit. This edition removes the logarithmic loss from the achievable bound, gives an all-outcome finite example, and adds a Lean supplement. [Rights](RIGHTS.md).

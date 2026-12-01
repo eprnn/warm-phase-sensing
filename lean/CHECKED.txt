@@ -1,0 +1,184 @@
+Command: lake build
+ℹ [7351/7373] Built MetrologyCore.FlaggedSLD (5.1s)
+info: MetrologyCore/FlaggedSLD.lean:169:0: 'FlaggedSLD.flaggedSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MetrologyCore/FlaggedSLD.lean:170:0: 'FlaggedSLD.flaggedInformation_of_isSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MetrologyCore/FlaggedSLD.lean:171:0: 'FlaggedSLD.information_eq_of_isSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MetrologyCore/FlaggedSLD.lean:172:0: 'FlaggedSLD.weighted_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MetrologyCore/FlaggedSLD.lean:173:0: 'FlaggedSLD.spectralSLD_isSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7352/7373] Built MetrologyCore.KernelTangent (5.3s)
+info: MetrologyCore/KernelTangent.lean:108:0: 'KernelTangent.quadratic_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MetrologyCore/KernelTangent.lean:109:0: 'KernelTangent.cross_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MetrologyCore/KernelTangent.lean:110:0: 'KernelTangent.tangent_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MetrologyCore/KernelTangent.lean:111:0: 'KernelTangent.entry_eq_zero_of_eigenvalue_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7353/7373] Built ListRisk (7.5s)
+info: ListRisk.lean:119:0: 'ListRisk.residual_trace_eq_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListRisk.lean:120:0: 'ListRisk.gaugeValues_eq_riskValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7355/7373] Built Attain (8.2s)
+info: Attain.lean:89:0: 'WarmComplementary.exists_purification_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7357/7373] Built BumpRisk (10s)
+info: BumpRisk.lean:245:0: 'BumpRisk.pointwise_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BumpRisk.lean:246:0: 'BumpRisk.integrated_square_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BumpRisk.lean:247:0: 'BumpRisk.penalty_eq_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BumpRisk.lean:248:0: 'BumpRisk.integrated_bump_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BumpRisk.lean:249:0: 'BumpRisk.quarticAmplitude_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BumpRisk.lean:250:0: 'BumpRisk.normalized_quartic_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BumpRisk.lean:251:0: 'BumpRisk.quartic_penalty_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BumpRisk.lean:252:0: 'BumpRisk.fixed_bump_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7359/7373] Built MetrologyCore.SLDExistence (5.7s)
+✔ [7360/7373] Built MetrologyCore.SLDMeasurement (6.6s)
+ℹ [7361/7373] Built AssistedBiasEntropy (14s)
+info: AssistedBiasEntropy.lean:497:0: 'AssistedBiasEntropy.negMulLog_le_sqrt_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AssistedBiasEntropy.lean:498:0: 'AssistedBiasEntropy.small_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AssistedBiasEntropy.lean:499:0: 'AssistedBiasEntropy.cold_binary_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AssistedBiasEntropy.lean:500:0: 'AssistedBiasEntropy.holevoRoot_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AssistedBiasEntropy.lean:501:0: 'AssistedBiasEntropy.holevo_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AssistedBiasEntropy.lean:502:0: 'AssistedBiasEntropy.holevo_eq_spectralHolevo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AssistedBiasEntropy.lean:503:0: 'AssistedBiasEntropy.spectralHolevo_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AssistedBiasEntropy.lean:505:0: 'AssistedBiasEntropy.loss_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AssistedBiasEntropy.lean:507:0: 'AssistedBiasEntropy.assisted_prior_entropy_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7363/7373] Built CoveringRisk (14s)
+info: CoveringRisk.lean:350:0: 'CoveringRisk.effect_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CoveringRisk.lean:351:0: 'CoveringRisk.optimized_effect_risk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CoveringRisk.lean:352:0: 'CoveringRisk.clipping_preserves_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CoveringRisk.lean:353:0: 'CoveringRisk.quadratic_risk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CoveringRisk.lean:354:0: 'CoveringRisk.hermitian_risk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CoveringRisk.lean:355:0: 'CoveringRisk.qfi_stability_of_risk_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7365/7373] Built MetrologyCore.SLDExistenceAttainment (5.2s)
+ℹ [7366/7373] Built OneSiteSLD (20s)
+info: OneSiteSLD.lean:466:0: 'WarmOneSite.noJumpState_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneSiteSLD.lean:467:0: 'WarmOneSite.noJumpTangent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneSiteSLD.lean:468:0: 'WarmOneSite.noJumpSLD_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneSiteSLD.lean:469:0: 'WarmOneSite.noJump_information' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneSiteSLD.lean:471:0: 'WarmOneSite.bathSLD_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneSiteSLD.lean:472:0: 'WarmOneSite.bath_information' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneSiteSLD.lean:473:0: 'WarmOneSite.information_reciprocal_sub_population' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneSiteSLD.lean:475:0: 'WarmOneSite.bathState_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneSiteSLD.lean:476:0: 'WarmOneSite.population_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneSiteSLD.lean:477:0: 'WarmOneSite.maximizingGround_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneSiteSLD.lean:479:0: 'WarmOneSite.population_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneSiteSLD.lean:481:0: 'WarmOneSite.noJump_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneSiteSLD.lean:482:0: 'WarmOneSite.bathState_trace_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7368/7373] Built BathSpectrum (7.6s)
+info: BathSpectrum.lean:121:0: 'WarmBathSpectrum.bath_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BathSpectrum.lean:122:0: 'WarmBathSpectrum.entropy_expression' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BathSpectrum.lean:124:0: 'WarmBathSpectrum.bath_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BathSpectrum.lean:125:0: 'WarmBathSpectrum.physical_prior_entropy_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7370/7373] Built FiniteFisher (14s)
+info: FiniteFisher.lean:353:0: 'WarmComplementary.scoreObjective_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteFisher.lean:354:0: 'WarmComplementary.moment_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteFisher.lean:355:0: 'WarmComplementary.tangent_zero_at_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteFisher.lean:356:0: 'WarmComplementary.operationalInfo_eq_sld' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteFisher.lean:357:0: 'WarmComplementary.exists_operational_sld' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteFisher.lean:358:0: 'WarmComplementary.same_probability_different_fisher' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteFisher.lean:360:0: 'WarmComplementary.purification_pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteFisher.lean:361:0: 'WarmComplementary.gauge_preserves_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteFisher.lean:362:0: 'WarmComplementary.sld_le_four_gauge_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteFisher.lean:363:0: 'WarmComplementary.gauge_risk_isLeast_of_attaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteFisher.lean:365:0: 'WarmComplementary.hermitian_gauge_risk_isLeast_of_attaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteFisher.lean:367:0: 'WarmComplementary.sld_le_four_hermitian_gauge_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteFisher.lean:368:0: 'WarmComplementary.operationalInfo_eq_four_inf_gauge_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteFisher.lean:369:0: 'WarmComplementary.phase_tangent_eq_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7372/7373] Built ListRiskQFI (6.2s)
+info: ListRiskQFI.lean:98:0: 'ListRisk.operationalInfo_eq_four_listRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListRiskQFI.lean:99:0: 'ListRisk.phaseReceiver_eq_four_listRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7373 jobs).
+Command: ./check.sh
+Mathlib revision: f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+055e099738cb25e4f51cdfa883c9f2af5df48e57255c861efa59016362e8a576  OneSiteSLD.lean
+0e6b84d6fbf0fbb96d2b38174fd5ed5e9bfb523524c98ea49bbd573c9284b228  BumpRisk.lean
+badac8a6dddf04f45aa936c46d07f6f2a00f8c0f7c4d715abb99046e95754b59  CoveringRisk.lean
+706a1e1a18e13255764bd5c2b03d0e646971a368c1b80e36a57c18e6776fc341  AssistedBiasEntropy.lean
+c0606c6ed7eb21c2324b4a0af336998fc7145621c164b32480235a9ac116b36b  BathSpectrum.lean
+bd14e2d67ae7035dbcb3e5c496807ac48bfc1094e5f075ced77ff9375d4525ac  Attain.lean
+4b2ec512929fb77f7fe262cc70a57179cf738fa66b55169b63bb18811af2422d  MetrologyCore/FlaggedSLD.lean
+9936f46a52d5bf25b8e11e0d64ee118c1e0cf7ddb30f87e22a09b30b3ece18f8  MetrologyCore/KernelTangent.lean
+0e831ac6fab505c9e415509f0d1ae0f6c92715335dba883dc381c83d0ae66e7f  MetrologyCore/SLDMeasurement.lean
+ddb81f8e243e08d4d4a9f02927b94ffda26cb382bbab99fc5897d3f5d8219df2  MetrologyCore/SLDExistence.lean
+cad4f53bd0057163ac525831a894a6f82981f963fccd98faf6715579523afdf4  MetrologyCore/SLDExistenceAttainment.lean
+d47f187e1ef733ababf9431d0cd5f3ba6f8ff40200071792d33ed29e12734609  ListRisk.lean
+3d755dea7766a76f9e33f49ae39a3c5584e1d8e10238a336e067da8f6dcdc1da  FiniteFisher.lean
+e48cd23b85bfe776cb5aa158a6c091a0756b0e39b352005bd5c7cbcb52f5983e  ListRiskQFI.lean
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Command: lake env lean --trust=0 -DwarningAsError=true OneSiteSLD.lean
+'WarmOneSite.noJumpState_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmOneSite.noJumpTangent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmOneSite.noJumpSLD_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmOneSite.noJump_information' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmOneSite.bathSLD_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmOneSite.bath_information' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmOneSite.information_reciprocal_sub_population' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmOneSite.bathState_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmOneSite.population_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmOneSite.maximizingGround_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmOneSite.population_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmOneSite.noJump_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmOneSite.bathState_trace_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true BumpRisk.lean
+'BumpRisk.pointwise_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BumpRisk.integrated_square_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BumpRisk.penalty_eq_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BumpRisk.integrated_bump_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BumpRisk.quarticAmplitude_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BumpRisk.normalized_quartic_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BumpRisk.quartic_penalty_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BumpRisk.fixed_bump_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true CoveringRisk.lean
+'CoveringRisk.effect_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringRisk.optimized_effect_risk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringRisk.clipping_preserves_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringRisk.quadratic_risk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringRisk.hermitian_risk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoveringRisk.qfi_stability_of_risk_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true AssistedBiasEntropy.lean
+'AssistedBiasEntropy.negMulLog_le_sqrt_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssistedBiasEntropy.small_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssistedBiasEntropy.cold_binary_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssistedBiasEntropy.holevoRoot_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssistedBiasEntropy.holevo_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssistedBiasEntropy.holevo_eq_spectralHolevo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssistedBiasEntropy.spectralHolevo_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssistedBiasEntropy.loss_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AssistedBiasEntropy.assisted_prior_entropy_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true BathSpectrum.lean
+'WarmBathSpectrum.bath_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmBathSpectrum.entropy_expression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmBathSpectrum.bath_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmBathSpectrum.physical_prior_entropy_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true Attain.lean
+'WarmComplementary.exists_purification_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true MetrologyCore/FlaggedSLD.lean
+'FlaggedSLD.flaggedSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedSLD.flaggedInformation_of_isSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedSLD.information_eq_of_isSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedSLD.weighted_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlaggedSLD.spectralSLD_isSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true MetrologyCore/KernelTangent.lean
+'KernelTangent.quadratic_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KernelTangent.cross_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KernelTangent.tangent_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KernelTangent.entry_eq_zero_of_eigenvalue_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true MetrologyCore/SLDMeasurement.lean
+Command: lake env lean --trust=0 -DwarningAsError=true MetrologyCore/SLDExistence.lean
+Command: lake env lean --trust=0 -DwarningAsError=true MetrologyCore/SLDExistenceAttainment.lean
+Command: lake env lean --trust=0 -DwarningAsError=true ListRisk.lean
+'ListRisk.residual_trace_eq_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListRisk.gaugeValues_eq_riskValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true FiniteFisher.lean
+'WarmComplementary.scoreObjective_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmComplementary.moment_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmComplementary.tangent_zero_at_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmComplementary.operationalInfo_eq_sld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmComplementary.exists_operational_sld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmComplementary.same_probability_different_fisher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmComplementary.purification_pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmComplementary.gauge_preserves_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmComplementary.sld_le_four_gauge_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmComplementary.gauge_risk_isLeast_of_attaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmComplementary.hermitian_gauge_risk_isLeast_of_attaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmComplementary.sld_le_four_hermitian_gauge_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmComplementary.operationalInfo_eq_four_inf_gauge_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmComplementary.phase_tangent_eq_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true ListRiskQFI.lean
+'ListRisk.operationalInfo_eq_four_listRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListRisk.phaseReceiver_eq_four_listRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strict check passed. All reported dependencies are standard Lean axioms.

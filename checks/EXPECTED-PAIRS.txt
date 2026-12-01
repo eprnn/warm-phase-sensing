@@ -1,0 +1,6 @@
+Bath: p=2/5, nu=1/20. Rates divide by the number of exposed wires.
+Finite slope: (5789.340218878428, 5789.340218878429)
+Finite variance: (840.076621248012, 840.076621248013)
+Finite rate (10000 pairs): (1.99484542970208, 1.99484542970209)
+Limiting optimal excited fraction: (0.65357110814905, 0.65357110814906)
+Limiting tilted-pair rate: (2.04761477532070, 2.04761477532072)

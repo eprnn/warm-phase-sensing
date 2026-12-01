@@ -1,0 +1,17 @@
+p=0.20: predicted lower and upper coefficients 2 and 3.073094
+  nu=1e-06: chi/sqrt(nu)=0.321430, lower/sqrt(nu)=1.996007, upper/sqrt(nu)=3.064160
+  nu=1e-08: chi/sqrt(nu)=0.321878, lower/sqrt(nu)=1.999600, upper/sqrt(nu)=3.072197
+  nu=1e-10: chi/sqrt(nu)=0.321923, lower/sqrt(nu)=1.999960, upper/sqrt(nu)=3.073004
+  nu=1e-12: chi/sqrt(nu)=0.321928, lower/sqrt(nu)=1.999996, upper/sqrt(nu)=3.073085
+p=0.40: predicted lower and upper coefficients 2 and 9.369656
+  nu=1e-06: chi/sqrt(nu)=0.735761, lower/sqrt(nu)=1.996007, upper/sqrt(nu)=9.285488
+  nu=1e-08: chi/sqrt(nu)=0.736844, lower/sqrt(nu)=1.999600, upper/sqrt(nu)=9.361145
+  nu=1e-10: chi/sqrt(nu)=0.736953, lower/sqrt(nu)=1.999960, upper/sqrt(nu)=9.368804
+  nu=1e-12: chi/sqrt(nu)=0.736964, lower/sqrt(nu)=1.999996, upper/sqrt(nu)=9.369571
+p=0.49: predicted lower and upper coefficients 2 and 99.143085
+  nu=1e-06: chi/sqrt(nu)=0.969787, lower/sqrt(nu)=1.996007, upper/sqrt(nu)=90.254946
+  nu=1e-08: chi/sqrt(nu)=0.971265, lower/sqrt(nu)=1.999600, upper/sqrt(nu)=98.173022
+  nu=1e-10: chi/sqrt(nu)=0.971414, lower/sqrt(nu)=1.999960, upper/sqrt(nu)=99.045173
+  nu=1e-12: chi/sqrt(nu)=0.971429, lower/sqrt(nu)=1.999996, upper/sqrt(nu)=99.133284
+Plot endpoint: q=0.065221505, chi=0.136962693, loss bracket [0.303567771, 0.775341700]
+Sampled formula checks only; coding, metrology bounds and limits require the proof.
