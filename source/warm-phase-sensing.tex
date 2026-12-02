@@ -1,63 +1,57 @@
 \documentclass[11pt]{article}
 \usepackage{research-paper}
 \usepackage{graphicx}
-\linespread{0.975}
 \newtheorem{theorem}{Theorem}
-\hypersetup{pdftitle={Square-root thermal loss in parallel phase sensing with fully exposed probes},pdfauthor={Erno Pirinen}}
+\hypersetup{pdftitle={Attaining the passive-reference limit in thermal phase sensing with fully exposed probes},pdfauthor={Erno Pirinen}}
 \begin{document}
-\ResearchTitle{Square-root thermal loss in parallel phase sensing with fully exposed probes}{}{Erno Pirinen}{1 December 2026}
+\ResearchTitle{Attaining the passive-reference limit in thermal phase sensing with fully exposed probes}{}{Erno Pirinen}{2 December 2026}
 \begin{abstract}
-We study local phase sensing through one parallel layer of generalized amplitude damping, counting every physical qubit, including every qubit used for quantum memory. At fixed relaxation probability \(0<p<1/2\), the zero-temperature optimum is \(4(1-p)/p\) Fisher information per qubit. We prove that the relative loss at small bath excited fraction \(\nu\) is of order \(\sqrt{\nu}\). After division by \(\sqrt\nu\), the loss has limit inferior at least \(2\) and limit superior at most \(2+2\log_2(1/(1-p))/(1-2p)\). The construction changes a near-optimal assisted probe by approximating the joint law of its excitation counts and the complementary bath. It stores the resulting smaller coherent label in phase-insensitive encoded pairs that undergo the same exposure as the sensors. The large-wire limit comes first at fixed bath, and the terminal measurement uses the full trial distribution. Separately, a finite protocol at \(p=2/5\) and \(\nu=1/20\) achieves at least \(1.99484\) local Fisher information per physical qubit using \(20{,}000\) qubits in squeezed pairs and no reference register.
+Can noisy qubits serve as their own phase reference when every qubit undergoes thermal relaxation? We derive the optimal asymptotic local Fisher information at prescribed mean ground population \(h\) whenever the receiver learns more about a computational letter than the purified bath does. For total relaxation \(p\) and equilibrium excited population \(\nu\), the rate per exposed qubit is \(4(1-p)h(1-h)/\{p[(1-\nu)h+\nu(1-h)]\}\). It equals the ceiling with a noiseless reference at the same population. The probes superpose words of different excitation counts and preserve the target count probabilities exactly. A common terminal decoder recovers the word coherently with vanishing error, while the count-weighted trace distance between the actual and target bath states tends to zero. At every fixed \(0<p<1/2\) and sufficiently small positive \(\nu\), the criterion holds at the maximizing population. The relative loss from the cold limit is then \(2\sqrt{\nu}+O(\nu)\). At \(p=2/5,\ \nu=1/20\), the asymptotic optimum is \(4.17859\) per qubit; a separate finite example guarantees \(1.99484\) on \(20{,}000\) qubits.
 \end{abstract}
-\section{The thermal perturbation of a cold sensor}
-In cold amplitude damping an excited sensor can decay, while a ground-state sensor stays in its ground state. Even a small thermal excitation probability removes this distinction. A reference register can help recover the phase carried by the sensors, but protecting that register uses some of the physical qubits. How does this cost change the optimum near the cold bath?
 
-Let \(G=|1\rangle\langle 1|\). Each wire undergoes \(e^{i\theta G}\) followed by the same generalized amplitude-damping channel. Its down and up transition probabilities are \(p(1-\nu)\) and \(p\nu\) respectively, and its off-diagonal matrix elements contract by \(\sqrt{1-p}\). We hold the total relaxation \(p\) fixed as we vary \(\nu\). At a calibrated operating phase, taken as \(\theta=0\), let \(F_n\) be the supremum of classical Fisher information over joint preparations on \(n\) wires and terminal measurements of their outputs. All \(n\) wires are exposed once. Preparation and terminal processing are ideal. The bath is inaccessible, and no quantum register bypasses exposure. Both \(p\) and \(\nu\) are known in the choice of strategy. For this single local parameter the output symmetric-logarithmic-derivative information is attainable by a measurement at the operating point. Repetition and concatenation make \(F_n\) superadditive, so \(R_p(\nu)=\lim_{n\to\infty}F_n/n=\sup_n F_n/n\) wherever the linear upper bound below applies.
+\section{Can the sensors supply their own reference?}
+In phase estimation a reference can retain information about which excitation sectors were present in a probe. A passive reference escapes the noise that acts on the sensors. The practical resource question is what one can achieve when \emph{every} qubit passes through the noisy channel. Cold amplitude damping already permits the passive-reference limit below half damping~\cite{pirinen}. In a thermal bath either computational state can flip. A previous construction encoded an explicit reference into some of the exposed probes. It established a loss of order \(\sqrt{\nu}\) and left the leading coefficient open~\cite{warmv2}. Here the sensing words carry their own labels through the noisy channel.
 
-The cold result gives \(R_p(0)=C_p=4(1-p)/p\) for \(0<p<1/2\)~\cite{pirinen}. Write \(\delta_p(\nu)=1-R_p(\nu)/C_p\). Our main result describes how rapidly the sensitivity can fall as the bath first acquires an excited population.
+Let \(G=|1\rangle\langle1|\). Each qubit undergoes \(e^{i\theta G}\) followed by independent generalized amplitude damping. The down and up probabilities are \(p(1-\nu)\) and \(p\nu\), and single-qubit coherences contract by \(\sqrt{1-p}\). We vary the bath excited population \(\nu\) at fixed total relaxation \(p\). Let \(F_n\) denote the supremum of the local classical Fisher information at the calibrated phase \(\theta=0\) over joint input states on \(n\) qubits and joint terminal measurements on their outputs. The experimenter knows \(p,\nu\), has ideal preparation and readout, and has no access to the bath. All \(n\) qubits undergo one exposure, and the measurements retain every trial. A register may be appended after exposure to implement a terminal measurement. Products make \(F_n\) superadditive, and the linear ceiling in Sec.~\ref{cv:section} ensures \(R_p(\nu)=\lim_{n\to\infty}F_n/n=\sup_n F_n/n\).
+
 \begin{theorem}\label{main}
-For every fixed \(0<p<1/2\), the all-exposed rate satisfies
+For every fixed \(0<p<1/2\) there is a \(\nu_0(p)>0\) such that, for every \(0<\nu<\nu_0(p)\), the fully exposed parallel rate equals the asymptotic rate \(A_p(\nu)\) with a free passive reference:
 \begin{equation}
- 2\;\le\;\liminf_{\nu\downarrow0}\frac{\delta_p(\nu)}{\sqrt\nu}
- \;\le\;\limsup_{\nu\downarrow0}\frac{\delta_p(\nu)}{\sqrt\nu}
- \;\le\;2+\frac{2\log_2(1/(1-p))}{1-2p}.
- \label{eq:coeff}
+ R_p(\nu)=A_p(\nu)=\frac{4(1-p)}{p[1+2\sqrt{\nu(1-\nu)}]} .
+ \label{eq:main}
 \end{equation}
-In particular, \(\delta_p(\nu)=\Theta_p(\sqrt\nu)\).
+Writing \(C_p=R_p(0)=4(1-p)/p\), one has
+\(\displaystyle\lim_{\nu\downarrow0}(1-R_p(\nu)/C_p)/\sqrt{\nu}=2\).
+At the separate operating point \(p=2/5,\ \nu=1/20\), equality in Eq.~\eqref{eq:main} also holds.
 \end{theorem}
-The bounds apply at fixed relaxation, including away from weak total noise. Earlier work on noisy metrology controls the scale of sensitivity as total noise varies~\cite{yin}. Arieli, Retzker and Gefen obtain a closely related square-root dependence by monitoring the parity of phase-sensitive \(00/11\) pairs during the evolution~\cite{arieli}. Noiseless ancillary qubits can also be simulated using repeated active correction in Markovian sensing~\cite{zhouactive}. Here the memory uses phase-insensitive \(01/10\) pairs. The converse allows a free reference, and the constructive bound counts the noisy wires that replace it.
 
-The channel bound locates the excitation density of near-optimal assisted probes. Section~\ref{bc:section} preserves their asymptotic phase information by soft covering the complementary bath conditional on the ordered block excitation counts. The relevant approximation is of the joint count and bath state, by the variational relation between receiver Fisher information and a bath estimation risk~\cite{faist}. The conditional covering uses the independent and identically distributed direct bound of Cheng and Gao~\cite{chenggao}. The resulting coherent labels travel on fixed-excitation memory wires.
+The sufficient condition has a simple physical interpretation. When the receiver learns more about a computational letter than the purified bath does at the chosen population, a common list can serve both purposes. Its words can be distinguished at the receiver with vanishing average error, and their mixtures approximate the bath states with vanishing count-weighted trace distance. Reading the word \emph{coherently} at the end preserves interference between different counts. Sections~\ref{sec:word-recovery} and~\ref{sec:coding-window} quantify how much local phase information survives, including wrong decisions and rare input counts. Section~\ref{sec:fixed-occupation} turns the population-dependent ceiling into an equality for each occupation where this information inequality holds. The prescribed mean constrains the sum of input occupations and allows unequal one-site marginals. Section~\ref{cold:section} proves that the strict information inequality holds near the cold bath. Section~\ref{pairs:section} gives a finite-size comparison at the specified five-percent bath population.
+
+The underlying coding ingredients have established precedents. Coherent decoding and privacy against the complementary channel occur in quantum coding~\cite{devetak}; constant-composition soft covering controls the bath state for a random list~\cite{chenggao}. At a specified ground population the window equals the coherent information of the corresponding diagonal input. A communication-rate theorem alone leaves the input charge law and its phase sensitivity undetermined. Our construction retains the excitation-count estimation risk and controls the phase information lost when the readout guesses a word incorrectly~\cite[Eq.~(56)]{faist}. Weighted GHZ states already give finite-block information at freely chosen input populations under thermal noise~\cite[Secs.~3 and~6]{catnoise}. Knysh, Chen and Durkin analyze local excitation and relaxation in a permutation-invariant spin representation~\cite[Eqs.~(8), (39) and Table~II]{knysh}. With no pure dephasing, \(1-p=\exp[-(\gamma_++\gamma_-)]\) in their integrated-rate convention, and Eq.~(8) gives the coefficient \((1-p)/p\) in that analysis. At \(p=2/5\) this is \(1.5\); the finite readout in Sec.~\ref{pairs:section} exceeds it. Permutation covariance of the noise allows other inputs, including the word lists used here, whose amplitudes can vary within a single excitation sector. Zhou and Jiang give the passive-reference construction, including its fixed-input-matrix optimization~\cite[Sec.~VI and App.~E]{zhoujiang}. In a frequency-sensing model, Arieli, Retzker and Gefen obtain the same normalized thermal factor with continuous parity monitoring~\cite{arieli}. Active quantum error correction can emulate noiseless ancillas with additional uses and controls~\cite{zhouactive}. Our protocol first acts on the received probes after a single parallel exposure.
+
 \input{converse}
-\input{storage}
-\input{block-cover}
-\input{bath-entropy}
-\section{Cold-limit bounds and their interpretation}
-\begin{proof}[Proof of Theorem~\ref{main}]
-Let \(t=2\sqrt{\nu(1-\nu)}\) and \(y=\chi_\nu(h_*)/q_p(\nu)\), with the Holevo information in bits. Equations~\eqref{cv:assisted}, \eqref{mem:rate} and \eqref{bc:rate} give, for sufficiently small positive \(\nu\),
-\begin{equation}
- \frac{t}{1+t}\;\le\;\delta_p(\nu)\;\le\;
- 1-\frac{A_p(\nu)}{C_p(1+y)}
- =1-\frac{1}{(1+t)(1+y)}.
- \label{eq:bracket}
-\end{equation}
-The memory rate satisfies \(q_p(\nu)\to(1-2p)/2>0\). By Eq.~\eqref{ce:expansion} and \(h_*/\sqrt{\nu}\to1\), we have
-\(y/\sqrt{\nu}\to 2\log_2(1/(1-p))/(1-2p)\).
-Also \(t/\sqrt\nu\to2\). The left bound divided by \(\sqrt\nu\) tends to \(2\). The right bound is \((t+y+ty)/[(1+t)(1+y)]\), giving the upper coefficient in Eq.~\eqref{eq:coeff}.
-\end{proof}
+\input{word-recovery}
+\input{coding-window}
+\input{fixed-occupation}
+\input{cold-law}
 \begin{figure}[htbp]
-\centering\includegraphics[width=.76\linewidth]{deficit.pdf}
-\caption{Analytic bounds on the relative information loss at \(p=2/5\). The lower curve \(t/(1+t)\) follows from the converse with an ideal reference. The upper curve \(1-A_p(\nu)/[C_p(1+\chi_\nu(h_*)/q_p(\nu))]\) counts the exposed wires used to store the coherent labels. The asymptotic loss lies between the curves.}\label{fig:bounds}
+\centering\includegraphics[width=.95\linewidth]{window-figure.pdf}
+\caption{One thermal operating point, \(p=2/5,\ \nu=1/20\). Left: information available to the receiver and the purified bath for a computational letter with ground probability \(h\). Throughout \(|h-h_*|\le1/200\), an outward interval calculation puts the bath information below \(0.15\) and the receiver information above \(0.18\) bits per wire. Right: the finite squeezed-pair readout, its family limit, and the fully exposed asymptotic optimum. Only the first value has the stated finite preparation.}\label{fig:window}
 \end{figure}
-The assisted converse already forces a square-root loss. The exposed-memory construction matches that order by retaining the bath statistics relevant to phase estimation and paying for the new label register. The bounds leave the exact leading coefficient open. Figure~\ref{fig:bounds} evaluates the two analytic bounds at one relaxation probability.
-
-At each fixed bath population the construction uses a sequence of increasingly large probes. Its covering and coding rates, including their slack, are resolved in the large-wire limit before \(\nu\downarrow0\). The resulting estimate is pointwise in \(p\). The cold memory rate tends to zero as \(p\uparrow1/2\). Finite-wire performance of the construction and the behavior at that boundary remain open. The next section gives a separate finite example.
 \input{warm-pairs}
-\section*{Reproducibility}
-The paper and verification archive are available at \href{https://doi.org/10.5281/zenodo.24730259}{\mbox{DOI 10.5281/zenodo.24730259}} and at \url{https://github.com/eprnn/warm-phase-sensing} (release v2.0.0). The \href{https://doi.org/10.5281/zenodo.24726867}{first edition} established the earlier bound with the logarithmic factor. The Python checks replay the logical memory channel, its rate calibration and the squeezed-pair readout. The plot evaluates Eq.~\eqref{eq:bracket}.
+\section{Scope and open questions}
+When the coding condition fails at the maximizing population, taking the supremum of the achievable fixed-population rates in Theorem~\ref{thm:fixed-occupation} still gives a lower bound. This lower bound and the passive-reference ceiling delimit the remaining interval for the unrestricted rate. Both theorems are pointwise at a known bath. The construction first enlarges a probe at fixed channel parameters. It gives no useful device-size estimate as the coding window narrows. The finite preparation in Sec.~\ref{pairs:section} gives a readout with an explicit size and precision for one bath; how efficiently a finite probe approaches Eq.~\eqref{eq:main} is open.
 
-For a finite word-labelled probe, the Lean module \emph{ListRiskQFI} proves Eq.~\eqref{bc:risk} for the local receiver measurement, allowing repeated words and zero eigenvalues. The finite count-risk stability bound used in Eq.~\eqref{bc:transfer} is checked in \emph{CoveringRisk}. Further modules verify the one-site bath information, its four eigenvalues, the entropy limit in Eq.~\eqref{ce:expansion}, and the scalar passage from Eq.~\eqref{eq:bracket} to the bounds in Theorem~\ref{main}. The many-use converse, the conditional coding argument and the exposed-memory construction have written proofs in the text.
+For \(p\ge1/2\), the channel is antidegradable at every bath population~\cite[Prop.~2]{khatri}: a channel acting on the purified bath can reproduce the receiver output. Data processing gives \(I(X;Y)=\chi(X;B)\le\chi(X;E)\), so a strict window of the form~\eqref{eq:coding-window} is impossible there. This obstruction concerns the proposed coding method. For cold amplitude damping, Refs.~\cite{demkowicz,zhoujiang} report \((1-p)/p\) as the parallel coefficient without ancillas. The fully exposed tilted-pair construction of Ref.~\cite{pirinen} exceeds that coefficient even at \(p=1/2\). At this endpoint the passive-reference coefficient is four; whether fully exposed probes can attain four remains open.
+
+\section*{Reproducibility}
+The companion archive contains the manuscript source, the programmatic figure, numerical verifiers, their expected outputs, and the Lean files with a pinned toolchain. The interval check certifies the strict decoder and covering inequalities on the full displayed population interval. Additional outward interval checks evaluate the two occupations in Sec.~\ref{sec:fixed-occupation}. A separate check verifies the finite squeezed-pair example. The preprint's \href{https://doi.org/10.5281/zenodo.24726866}{all-versions Zenodo record} and \url{https://github.com/eprnn/warm-phase-sensing} identify the project; Ref.~\cite{warmv2} identifies the earlier square-root bounds.
+
+The numerical and formal sources, including their expected outputs, are pinned by the archive manifest \mbox{CHECKS.sha256}. The figure script and PDF are pinned by the full archive manifest.
+
+For interior channel parameters and population, Lean proves that the least weighted residual over all Hermitian four-dimensional bath gauges satisfying \(V^\dagger R=0\) is \(B_{p,\nu}(h)/4\), including a gauge that attains it. It also checks the flag partial trace, the terminal rotation and its coherence and tangent traces, conservation of mean occupation under shell-wise replacement of words, and exact correction with counted probes. Earlier modules verify the finite tagged count-risk identity, symmetrization and the terminal information bound from its residual and distance hypotheses. The cold-limit modules check the leading cold-window limit and derive warm-window positivity from the stated entropy-of-mixing estimate. The many-use Fisher-information bound, coding estimates, and passage to the asymptotic sensing rate rely on the written arguments and cited results.
+
 \ResearchDisclosure
-Erno Pirinen directed the research. OpenAI GPT-6.2 Astra coordinated the analysis and manuscript. Anthropic Claude Fable 5.2 proposed replacing the stored reference by a short coherent list, transferring phase information through count risk, and applying count-conditioned covering to arbitrary assisted blocks. Anthropic Claude Opus 5.5 and Google Gemini 4 Neon independently examined resource accounting and rate bounds. OpenAI GPT-6.2 Sol wrote out and independently checked the block-covering derivation, corrected the terminal recovery inequality, and assisted with Lean proofs, numerical verification, figures and drafting.
+Erno Pirinen directed the research. OpenAI GPT-6.2 Astra coordinated the analysis and manuscript. Anthropic Claude Fable 5.2 proposed the coherent-list and count-risk strategy. Anthropic Claude Opus 5.5 and Google Gemini 4 Neon independently examined the decoding and bath conditions, the cold limit and the physical resources. OpenAI GPT-6.2 Sol assisted with derivations, independent mathematical checks, Lean formalization, numerical verification, plotting and drafting.
 \input{references}
 \end{document}

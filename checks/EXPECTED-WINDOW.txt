@@ -1,0 +1,7 @@
+p=2/5, nu=1/20. Rates in bits per wire. Outward Arb precision: 256 bits.
+0.18660549686337075 < ground population h* < 0.18660549686337076
+0.19415393136425737 < receiver mutual information I < 0.19415393136425738
+0.13696269251735186 < purified bath Holevo information chi < 0.13696269251735187
+0.05719123884690550 < window W=I-chi < 0.05719123884690551
+Band: |h-h*| <= 1/200, 1000 contiguous closed cells.
+Each cell: chi < 3/20 < R=4/25 < gamma=7/40 < 9/50 < I.

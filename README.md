@@ -1,26 +1,30 @@
-# Square-root thermal loss in parallel phase sensing with fully exposed probes
+# Attaining the passive-reference limit in thermal phase sensing with fully exposed probes
 
-Erno Pirinen · 1 December 2026 · Edition 2.0.0
+Erno Pirinen · 2 December 2026 · Edition 3.0.0
 
-A small excited population in a thermal bath reduces the optimal local phase Fisher information per exposed qubit by a fraction of order √ν. This holds for every fixed total relaxation probability between zero and one half, with the wire-number limit taken first. The proof counts every wire that carries the phase reference and retains all terminal outcomes. The exact leading coefficient is open.
+For a prescribed mean ground occupation, fully exposed probes attain the assisted rate at that occupation whenever a computational word has a strict receiver-over-bath information advantage. At fixed total relaxation below one half, fully exposed parallel sensors reach the ideal passive-reference phase information per qubit for every sufficiently small positive bath population. Their loss relative to the cold limit is twice the square root of the bath population to leading order. One independently certified operating point is total relaxation 0.4 and bath population 0.05. Its exact asymptotic rate is approximately 4.178593. The finite squeezed-pair readout in the paper guarantees 1.99484 per qubit at the same operating point.
 
-- [Read the paper](warm-phase-sensing.pdf)
-- [Cite this edition](https://doi.org/10.5281/zenodo.24730259)
+- [Paper PDF](warm-phase-sensing.pdf)
+- [Source-and-checks archive](warm-phase-sensing-source-and-checks.zip)
+- [Cite this edition](https://doi.org/10.5281/zenodo.24739901)
 - [All editions on Zenodo](https://doi.org/10.5281/zenodo.24726866)
-- [Versioned source, PDF and verification archive](https://github.com/eprnn/warm-phase-sensing/releases/tag/v2.0.0)
+- [GitHub release](https://github.com/eprnn/warm-phase-sensing/releases/tag/v3.0.0)
+
+The [preceding public edition](https://doi.org/10.5281/zenodo.24730259) proved the order of the thermal loss using separate exposed memory.
 
 ## Reproduce the results
 
-The paper uses a mathematical channel model. It includes a separate 20,000-qubit example with an interval-certified lower bound for a specified terminal measurement.
-
-1. Check the files with `sha256sum -c SHA256SUMS`.
-2. Run `python3 -m venv .venv`, install the interval library with `.venv/bin/pip install -r checks/requirements.txt`, and run `.venv/bin/python verify.py`. The two standard-library calculations and the 220-bit Arb interval calculation are checked against the supplied reference output. See [numerical checks](checks/README.md).
-3. Rebuild the formal supplement with Lean 4.24.0 and the pinned Mathlib revision using the [Lean project instructions](lean/README.md). [The strict replay](lean/CHECKED.txt) reports the source hashes and axiom dependencies. The supplement covers selected finite-matrix, statistical and limit statements. The manuscript supplies the physical coding and asymptotic achievability proofs.
-4. To rebuild the PDF, run the following command from this directory with Tectonic 0.17.0. The figure is supplied as a vector PDF; the plotting source is `source/figure.py`. The archive contains the compiled paper for comparison.
+1. From this repository or the extracted archive, run `sha256sum -c SHA256SUMS` to check the PDF, source, verifiers and their expected outputs. In this repository, RELEASE-SHA256.txt covers the two release assets.
+2. Create a virtual environment with `python3 -m venv .venv`, install the pinned dependency with `.venv/bin/python -m pip install -r checks/requirements.txt`, and run `.venv/bin/python -I -B verify.py`. The five scripts compare against the included expected output. The fixed-mean replay certifies two prescribed ground populations and the sign of the information difference at the assisted optimum. A separate replay covers the full displayed population interval at 40% relaxation. The other checks reproduce the charged-memory comparison and finite squeezed-pair protocol. [Numerical methods](checks/README.md)
+3. The formal project pins Lean 4.24.0 and a specific Mathlib revision. Follow [the formalization and build instructions](lean/README.md). [The strict replay](lean/CHECKED.txt) lists the declarations checked and their axiom dependencies. These finite risk and entropy proofs complement the manuscript's coding and metrology arguments.
+4. The vector figure is included in `source/window-figure.pdf`. Regenerate it with `python source/window-figure.py` using Matplotlib 3.11.2. The plotted curves illustrate the closed-form spectra; the separate interval program certifies the numerical inequalities.
+5. The reviewed PDF was built with Tectonic **0.16.9** and the [v33 TeX bundle](https://relay.fullyjustified.net/default_bundle_v33.tar). Tectonic identifies the bundle as `6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c`. With this bundle cached, run the following from the archive root. The command writes the rebuilt PDF to a separate directory and compares it with the included paper.
 
 ```sh
-TZ=UTC FORCE_SOURCE_DATE=1 SOURCE_DATE_EPOCH=1796155200 tectonic --outdir . source/warm-phase-sensing.tex
-sha256sum -c SHA256SUMS
+mkdir -p rebuilt
+TZ=UTC FORCE_SOURCE_DATE=1 SOURCE_DATE_EPOCH=1796162400 \
+  tectonic --only-cached --keep-logs --outdir rebuilt source/warm-phase-sensing.tex
+cmp warm-phase-sensing.pdf rebuilt/warm-phase-sensing.pdf
 ```
 
-The [first edition](https://doi.org/10.5281/zenodo.24726867) proved the logarithmic slope of the deficit. This edition removes the logarithmic loss from the achievable bound, gives an all-outcome finite example, and adds a Lean supplement. [Rights](RIGHTS.md).
+The theorem allows ideal entangled preparation and a joint terminal measurement at known channel parameters. It provides asymptotic existence. The included numerical work uses the channel model and contains no experimental measurements. [Rights](RIGHTS.md)

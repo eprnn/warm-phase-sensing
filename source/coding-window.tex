@@ -1,0 +1,162 @@
+\section{A coding window for fully exposed probes}
+\label{sec:coding-window}
+
+Let \(X\) be the computational input letter with
+\(\Pr(X=0)=h\), and let \(Y\) be the computational output. Its
+transition law is \(P(1|0)=p\nu\) and \(P(0|1)=p(1-\nu)\).
+The complementary output for the letter \(a\) is \(\omega_a\),
+including the purification of the thermal bath. Write
+\[
+ I_\nu(h)=I(X;Y),\qquad
+ \sigma_h=h\omega_0+(1-h)\omega_1,\qquad
+ \chi_\nu(h)=S(\sigma_h)-hS(\omega_0)-(1-h)S(\omega_1).
+\]
+Here and throughout the coding argument, logarithms are in base two.
+The window condition is
+\begin{equation}
+ \chi_\nu(h_*)<I_\nu(h_*).
+ \label{eq:coding-window}
+\end{equation}
+We show that at any fixed channel parameters satisfying
+\eqref{eq:coding-window}, the fully exposed rate reaches the assisted
+ceiling \(A_p(\nu)\) of \eqref{cv:assisted}.
+
+\paragraph{The target charge law.}
+Use the near-optimal assisted sequence from
+Sec.~\ref{sec:word-recovery}, with information \(f_b\) on \(b\)
+sensing wires, \(f_b/b\to A_p(\nu)\), and \(h_b\to h_*\) by
+\eqref{cv:population}. For a fixed \(b\), repeat its tagged block
+\(T\) times on \(n=bT\) wires and use the symmetrized tagged
+comparator of \eqref{eq:word-symmetry}. Its information is at least
+\(Tf_b\). It is uniform on the type class
+\(\mathcal T_k=\{x:|x|=k\}\) conditional on total excitation \(k\).
+The exact count probabilities \(q_k\) are those of the original
+sum of \(T\) independent counts in \([0,b]\). Words within each
+block may be correlated.
+
+Choose a compact interval \(J\subset(0,1)\) with \(h_*\) in its
+interior and constants \(r,\gamma\) such that
+\begin{equation}
+ \sup_{h\in J}\chi_\nu(h)< r<\gamma<\inf_{h\in J} I_\nu(h).
+ \label{eq:coding-window-rates}
+\end{equation}
+Continuity and \eqref{eq:coding-window} give this choice. Take \(b\)
+large enough that \(h_b\) lies in the interior of \(J\) and fix it
+while \(T\) increases. Call a populated shell \(k\) central if
+\(1-k/n\in J\). If \(s_b>0\) is the distance from \(h_b\) to the
+complement of \(J\), the total tail probability \(\lambda_n\)
+satisfies
+\begin{equation}
+ \lambda_n=\sum_{k:\,1-k/n\notin J}q_k
+       \le 2\exp(-2T s_b^2).
+ \label{eq:coding-window-tail}
+\end{equation}
+This applies Hoeffding's inequality to the independent block ground
+fractions in \([0,1]\).
+
+In each central shell draw \(M=\lceil 2^{nr}\rceil\) independent
+uniform words from \(\mathcal T_k\), with replacement and independently
+across shells. Give each index in shell \(k\) probability \(q_k/M\).
+In each populated tail shell place the exact probability \(q_k\) on
+one arbitrary word of that shell. This preserves the count law.
+
+\paragraph{One decoder across the central shells.}
+For a terminal computational output word \(y\), compute the
+empirical mutual information \(\widehat I(x;y)\) between \(y\) and
+each indexed word in the union of central lists. Select the sole
+index with \(\widehat I(x;y)\ge\gamma\) if there is exactly one.
+In all other cases charge an index failure and let the physical
+decoder output a fixed word from the list. The decoder uses \(y\) and the
+fixed lists. The count used in the analysis is the transmitted
+word's count.
+
+Conditional on a particular transmitted central word \(x\) of
+ground fraction \(h\), each of the four empirical joint frequencies
+concentrates exponentially around \(p_h(a)P(y|a)\), with
+\(p_h=(h,1-h)\), by Hoeffding's inequality applied to independent
+bounded coordinate indicators. Mutual information is uniformly
+continuous on the four-symbol simplex. The strict gap in
+\eqref{eq:coding-window-rates} therefore makes the true index's
+threshold failure probability exponentially small, uniformly over
+the central words.
+
+Conditional on that transmitted word and its output, every other
+index is still uniform on its own type class. For a fixed \(y\) and
+a compatible joint type \(Q\), the number of competitor words of
+that joint type is at most \(2^{nH_Q(X|Y)}\). The size of their input
+type class is at least \(2^{nH_Q(X)}/(n+1)\), since the count at
+its own Bernoulli parameter is a binomial mode. Summing the ratio
+over at most \((n+1)^4\) joint types gives
+\[
+ \Pr\{\widehat I(X';y)\ge\gamma\mid x,y\}
+       \le (n+1)^5\,2^{-n\gamma}
+\]
+for each competitor \(X'\), including competitors from the same
+shell. There are at most \((n+1)M\) indices. Their union probability
+and the threshold failure probability are exponentially small,
+since \(r<\gamma\). The unconditional expected index error
+\(e_n^{\rm ind}\), charging every tail input as an error, is thus
+exponentially small in \(T\) at fixed \(b\). Duplicate entries are
+included in this estimate.
+
+\paragraph{Bath covering for the same lists.}
+For each central shell the target \(B_k\) is the mean of
+\(\bigotimes_i\omega_{x_i}\) over its exact type class, and
+\(\widehat B_k\) is the corresponding empirical mean over the random
+list. Cheng and Gao's constant-composition soft-covering bound
+applies directly to these independent uniform draws and to this
+target~\cite[Sec.~3.2 and Theorem~4 of the author version]{chenggao}.
+At order \(1<\alpha<2\), their expected half trace distance bound is
+\[
+ \mathbb E\,\tfrac12\|\widehat B_k-B_k\|_1
+ \le 2^{-n(\alpha-1)(r-\breve I_\alpha^*(p_h))/\alpha},
+ \qquad h=1-k/n ,
+\]
+where \(\breve I_\alpha^*\) is the sandwiched Augustin information.
+Using \(\sigma_h\) in its defining infimum gives the upper bound
+\(hD_\alpha^*(\omega_0\Vert\sigma_h)
+ +(1-h)D_\alpha^*(\omega_1\Vert\sigma_h)\).
+For \(h\in J\), the mixtures \(\sigma_h\) have a common support
+\(\operatorname{supp}(\omega_0+\omega_1)\) and a uniform positive
+eigenvalue floor there. The upper bound is continuous in \(h\)
+and decreases to \(\chi_\nu(h)\) as \(\alpha\downarrow1\).
+The convergence is uniform on \(J\) by Dini's theorem. Hence a
+single \(\alpha>1\) gives a positive exponent for all central
+shells. In tail shells the half trace distance between the single
+word's bath state and the shell mean is at most one.
+
+\paragraph{A common deterministic choice and the size limit.}
+Let \(d_n=\sum_k q_k\|\widehat B_k-B_k\|_1/2\), including the
+single-word tail states. This equals the half trace distance of
+the two joint count and bath states because the count probabilities
+agree. The sum \(\mathbb E(e_n^{\rm ind}+d_n)\) is exponentially
+small at fixed \(b\), so some deterministic lists have both
+errors exponentially small. For these lists merge repeated occurrences
+of each physical word by adding their probabilities. Every occurrence
+of a word has the same count and bath output, so this preserves
+\(d_n\). Mapping the indexed decoder's decision to its physical
+word gives unconditional word error \(e_n\le e_n^{\rm ind}\).
+Prepare the coherent sum of the distinct physical words with
+amplitudes equal to the square roots of these merged probabilities.
+All \(n\) wires in this superposition are exposed once. There are \(O(n2^{nr})\) list entries. An explicit terminal label uses at most \(nr+O(\log n)\) qubits appended after the noise. If \(V_g\) is the isometry appending the decoded word and \(P_\ell\) the SLD spectral projections at the operating phase, the physical output POVM has effects \(V_g^\dagger P_\ell V_g\). The construction supplies no efficient circuit for preparing these superpositions, searching the lists, or implementing this collective measurement.
+
+Combining the tagged comparator \eqref{eq:word-symmetry} with
+the bath-risk stability \eqref{eq:word-cover-cost} and the word
+recovery bound \eqref{eq:word-decode-cost} gives
+\begin{equation}
+ F_n\ \ge\ Tf_b-4n^2d_n-4n^2\sqrt{2e_n-e_n^2}.
+ \label{eq:coding-window-transfer}
+\end{equation}
+The decoder's register is generated at the terminal readout, and
+the error terms include every trial. Taking \(T\to\infty\) at each
+fixed eligible \(b\) gives
+\(\liminf_{T\to\infty}F_{bT}/(bT)\ge f_b/b\).
+Superadditivity and the linear assisted ceiling give the full
+size limit, which is at least \(f_b/b\) for each such \(b\).
+Then take \(b\) along the near-optimal assisted sequence. The
+resulting lower bound \(A_p(\nu)\) meets the assisted upper bound.
+Thus under \eqref{eq:coding-window},
+\begin{equation}
+ R_p(\nu)=A_p(\nu).
+ \label{bc:rate}
+\end{equation}

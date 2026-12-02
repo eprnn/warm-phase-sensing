@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite the archived preprint."
-title: "Square-root thermal loss in parallel phase sensing with fully exposed probes"
+title: "Attaining the passive-reference limit in thermal phase sensing with fully exposed probes"
 authors:
   - family-names: Pirinen
     given-names: Erno
-date-released: 2026-12-01
-version: 2.0.0
-doi: 10.5281/zenodo.24730259
+date-released: 2026-12-02
+version: "3.0.0"
+doi: 10.5281/zenodo.24739901
+url: https://doi.org/10.5281/zenodo.24739901
 repository-code: https://github.com/eprnn/warm-phase-sensing

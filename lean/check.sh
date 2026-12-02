@@ -8,7 +8,9 @@ sources=(OneSiteSLD.lean BumpRisk.lean CoveringRisk.lean AssistedBiasEntropy.lea
     MetrologyCore/FlaggedSLD.lean MetrologyCore/KernelTangent.lean
     MetrologyCore/SLDMeasurement.lean MetrologyCore/SLDExistence.lean
     MetrologyCore/SLDExistenceAttainment.lean
-    ListRisk.lean FiniteFisher.lean ListRiskQFI.lean)
+    ListRisk.lean FiniteFisher.lean ListRiskQFI.lean FiniteListRisk.lean ColdWindow.lean
+    FixedPopulationGauge.lean OccupationTransfer.lean FlaggedPopulation.lean
+    ThermalGaugeReduction.lean ThermalGaugeMinimum.lean)
 
 python3 - "${sources[@]}" <<'PY'
 import hashlib

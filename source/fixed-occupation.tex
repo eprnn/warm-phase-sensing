@@ -1,0 +1,138 @@
+\section{Attainability at a prescribed mean occupation}
+\label{sec:fixed-occupation}
+
+Let \(F_n(h)\) denote the fully exposed optimum when the prepared
+sensing register has mean ground occupation \(h\) exactly. With
+\(I_\nu(h)\) and \(\chi_\nu(h)\) as in Sec.~\ref{sec:coding-window},
+write \(W_\nu(h)=I_\nu(h)-\chi_\nu(h)\).
+
+\begin{theorem}\label{thm:fixed-occupation}
+For \(0<p,\nu,h<1\) and \(W_\nu(h)>0\),
+\begin{equation}
+ \lim_{n\to\infty}\frac{F_n(h)}{n}=B_{p,\nu}(h).
+ \label{eq:fixed-occupation}
+\end{equation}
+\end{theorem}
+
+The upper bound is Eq.~\eqref{cv:population}. We construct a
+sequence with the matching information, then impose the exact mean
+on every large length.
+
+\paragraph{A passive-reference block at the chosen population.}
+Choose \(0<\beta<\pi/2\) with \(\cos^2\beta=h\), and set
+\(c_\pm=\cos(\beta\pm\epsilon)\), \(s_\pm=\sin(\beta\pm\epsilon)\).
+Encode one logical qubit as
+\[
+ |0_L\rangle=(c_+|00\rangle+s_+|11\rangle)|0\rangle_f,\qquad
+ |1_L\rangle=(c_-|00\rangle+s_-|11\rangle)|1\rangle_f .
+\]
+The three factors are the sensor, its passive purifier, and an
+orthogonal passive flag. This is the perturbation code of
+Ref.~\cite[Secs.~IV and VI and Appendix~E]{zhoujiang} centered on
+\(C=\operatorname{diag}(\sqrt h,\sqrt{1-h})\). For any logical
+block state, reduce to its site \(j\) logical state and trace the
+purifier and flag. The flag removes the logical off-diagonal
+terms exactly. The sensor is diagonal and its ground probability
+is a convex combination of \(c_+^2\) and \(c_-^2\), hence differs
+from \(h\) by at most \(|\epsilon|\). Thus
+\(\|\rho_j-CC^\dagger\|_1\le 2|\epsilon|\), uniformly in the input,
+site and block length.
+
+Use \(u,d,\eta\) from Sec.~\ref{cv:section}. After the one
+exposure, apply \(T^\dagger\) on the sensor and purifier conditional
+on flag value \(1\), then discard those two qubits. Take \(T\) to
+fix \(|01\rangle,|10\rangle\), and to have matrix
+\(\bigl(\begin{smallmatrix}\cos a&\sin a\\-\sin a&\cos a\end{smallmatrix}\bigr)\)
+on \(|00\rangle,|11\rangle\), with \(a=2\epsilon/\sqrt\eta\).
+The Hermitian generator of this rotation has rank two on the
+four-dimensional work space. If \(\tau_{+-}(\theta)\) is the
+postchannel sensor--purifier block corresponding to
+\(|0\rangle_f\langle1|\), the recovery multiplies the logical
+coherence by \(\xi(\theta)=\operatorname{Tr}(T\tau_{+-}(\theta))\)
+and preserves populations. With
+\(E_\epsilon=(1-u)c_+c_-+(1-d)s_+s_-\), the two even off-diagonals
+are \(\sqrt\eta\,c_+s_- e^{-i\theta}\) and
+\(\sqrt\eta\,s_+c_- e^{i\theta}\) for the phase convention
+\(e^{i\theta G}\). The diagonal terms include both jumps, giving
+\begin{align*}
+ \xi(0)&=\cos(2\epsilon)+(\cos a-1)E_\epsilon
+                +\sqrt\eta\,\sin a\sin(2\epsilon),\\
+ \dot\xi(0)&=i\sqrt\eta\,\sin a\sin(2\beta).
+\end{align*}
+Here \(E_0-\eta=dh+u(1-h)>0\). Thus at small nonzero \(\epsilon\),
+\(r_\epsilon=\xi(0)\) lies in \((0,1)\), and
+\[
+ 1-r_\epsilon^2=\frac{4[dh+u(1-h)]}{\eta}\epsilon^2+O(\epsilon^4),
+ \qquad
+ |\dot\xi(0)|^2=16h(1-h)\epsilon^2+O(\epsilon^4).
+\]
+
+On \(b\) logical sites, use equatorial spin-squeezed inputs with
+\(\langle J_x\rangle/b\to1/2\), \(\langle J_y\rangle=0\) and
+\(\operatorname{Var}_{\rm in}J_y=o(b)\), as in
+Ref.~\cite[Sec.~III and Appendix~D]{zhoujiang}. The terminal
+measurement of \(J_y\) after the local recoveries has slope of
+magnitude \(|\dot\xi(0)|\langle J_x\rangle\) and variance
+\(r_\epsilon^2\operatorname{Var}_{\rm in}J_y+
+(1-r_\epsilon^2)b/4\). The squared slope divided by this variance
+lower bounds the classical FI by Cauchy--Schwarz on the outcome
+score. Taking \(b\to\infty\) at fixed nonzero \(\epsilon\) gives
+an information per sensor of at least
+\(|\dot\xi(0)|^2/(1-r_\epsilon^2)\), which tends to \(B_{p,\nu}(h)\)
+as \(\epsilon\to0\). In this order one can select finite assisted
+blocks with attained information \(f_b/b\to B_{p,\nu}(h)\) and
+mean \(h_b\to h\). The converse fixes the upper limit for that
+sequence.
+
+\paragraph{Preserving the count and setting the exact mean.}
+Continuity and \(W_\nu(h)>0\) give the strict inequalities
+\eqref{eq:coding-window-rates} on a compact interval with \(h\)
+in its interior. Fix an eligible assisted \(b\) with \(h_b\) in
+the interior and apply the tagging, symmetrization and common-list
+construction of Secs.~\ref{sec:word-recovery}--\ref{sec:coding-window}
+to \(T\) independent repetitions. Hoeffding concentration of the
+block counts uses \(h_b\) as the center. All the bounds in that
+construction then apply with \(h\) in place of \(h_*\) as the
+limiting occupation. For \(n=bT\), the bare physical superposition
+has total squared amplitude \(q_k\) in every count \(k\), including
+the single-word tail and after duplicate merging. The prepared
+mean is exactly \(1-\sum_k kq_k/n=h_b\). By
+Eq.~\eqref{eq:coding-window-transfer}, the terminal SLD readout
+has information at least \(Tf_b-o(n)\) as \(T\to\infty\) at
+fixed \(b\). It uses fresh workspace only after exposure and
+retains every outcome.
+
+To impose \(h\), add the least number \(m\ge0\) of exposed qubits
+such that \(q=(n+m)h-nh_b\) lies in \([0,m]\). This gives
+\(m\le n|h-h_b|/\min(h,1-h)+1\). Prepare them independently
+with total ground expectation \(q\), using \(\lfloor q\rfloor\)
+ground eigenstates, at most one pure superposition of ground
+probability \(q-\lfloor q\rfloor\), and excited eigenstates
+on the remaining sites. At \(q=m\), all added qubits are in
+the ground state. The terminal readout can ignore the added
+outputs, and its rate is divided by \(n+m\). At fixed \(b\) the
+limiting lower bound as \(T\to\infty\) is
+\((f_b/b)/(1+|h-h_b|/\min(h,1-h))\).
+Taking \(b\) along the assisted sequence makes this bound tend
+to \(B_{p,\nu}(h)\). Finally, any finite exact-mean block of rate within
+\(\delta>0\) of \(B_{p,\nu}(h)\) can be repeated to fill an
+arbitrary large length. Fewer than one block of leftover sites
+are filled with independent qubits of ground probability \(h\)
+and counted in the rate. Additivity of the product readout FI
+gives the same asymptotic lower bound up to \(\delta\). Sending
+\(\delta\) to zero proves Eq.~\eqref{eq:fixed-occupation}.
+
+The supremum of \(B_{p,\nu}(h)\) over positive-window occupations
+is a lower bound for the unrestricted fully exposed rate whenever
+that set is nonempty. For instance, at \(p=4681/10240\) and
+\(\nu=1/20\), the selection criterion fails at the population
+\(h_*\) maximizing the assisted rate: \(W_\nu(h_*)<-0.00004606\)
+bits per wire. This channel was identified by localizing the window's
+sign change. Outward interval calculations certify a window
+above \(5.22\times10^{-5}\) bits per wire at \(h=0.19\), and
+above \(2.79\times10^{-13}\) at \(h=0.18819416449\).
+Theorem~\ref{thm:fixed-occupation} gives rates above
+\(3.3079913890\) and \(3.3081844108\), respectively.
+The latter exceeds \(99.998\%\) of the unrestricted
+passive-reference value in Eq.~\eqref{cv:assisted}, bounding
+the possible unrestricted shortfall by \(5.466\times10^{-5}\) per qubit.

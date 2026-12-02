@@ -1,21 +1,5 @@
-Command: lake build
-ℹ [7351/7373] Built MetrologyCore.FlaggedSLD (5.1s)
-info: MetrologyCore/FlaggedSLD.lean:169:0: 'FlaggedSLD.flaggedSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: MetrologyCore/FlaggedSLD.lean:170:0: 'FlaggedSLD.flaggedInformation_of_isSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: MetrologyCore/FlaggedSLD.lean:171:0: 'FlaggedSLD.information_eq_of_isSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: MetrologyCore/FlaggedSLD.lean:172:0: 'FlaggedSLD.weighted_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: MetrologyCore/FlaggedSLD.lean:173:0: 'FlaggedSLD.spectralSLD_isSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [7352/7373] Built MetrologyCore.KernelTangent (5.3s)
-info: MetrologyCore/KernelTangent.lean:108:0: 'KernelTangent.quadratic_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: MetrologyCore/KernelTangent.lean:109:0: 'KernelTangent.cross_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: MetrologyCore/KernelTangent.lean:110:0: 'KernelTangent.tangent_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: MetrologyCore/KernelTangent.lean:111:0: 'KernelTangent.entry_eq_zero_of_eigenvalue_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [7353/7373] Built ListRisk (7.5s)
-info: ListRisk.lean:119:0: 'ListRisk.residual_trace_eq_list' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ListRisk.lean:120:0: 'ListRisk.gaugeValues_eq_riskValues' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [7355/7373] Built Attain (8.2s)
-info: Attain.lean:89:0: 'WarmComplementary.exists_purification_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [7357/7373] Built BumpRisk (10s)
+Command: lake --wfail build
+ℹ [7350/7387] Replayed BumpRisk
 info: BumpRisk.lean:245:0: 'BumpRisk.pointwise_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: BumpRisk.lean:246:0: 'BumpRisk.integrated_square_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: BumpRisk.lean:247:0: 'BumpRisk.penalty_eq_square' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,9 +8,14 @@ info: BumpRisk.lean:249:0: 'BumpRisk.quarticAmplitude_derivative' depends on axi
 info: BumpRisk.lean:250:0: 'BumpRisk.normalized_quartic_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: BumpRisk.lean:251:0: 'BumpRisk.quartic_penalty_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: BumpRisk.lean:252:0: 'BumpRisk.fixed_bump_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [7359/7373] Built MetrologyCore.SLDExistence (5.7s)
-✔ [7360/7373] Built MetrologyCore.SLDMeasurement (6.6s)
-ℹ [7361/7373] Built AssistedBiasEntropy (14s)
+ℹ [7352/7387] Replayed CoveringRisk
+info: CoveringRisk.lean:350:0: 'CoveringRisk.effect_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CoveringRisk.lean:351:0: 'CoveringRisk.optimized_effect_risk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CoveringRisk.lean:352:0: 'CoveringRisk.clipping_preserves_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CoveringRisk.lean:353:0: 'CoveringRisk.quadratic_risk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CoveringRisk.lean:354:0: 'CoveringRisk.hermitian_risk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CoveringRisk.lean:355:0: 'CoveringRisk.qfi_stability_of_risk_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7354/7387] Replayed AssistedBiasEntropy
 info: AssistedBiasEntropy.lean:497:0: 'AssistedBiasEntropy.negMulLog_le_sqrt_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AssistedBiasEntropy.lean:498:0: 'AssistedBiasEntropy.small_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AssistedBiasEntropy.lean:499:0: 'AssistedBiasEntropy.cold_binary_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -36,15 +25,25 @@ info: AssistedBiasEntropy.lean:502:0: 'AssistedBiasEntropy.holevo_eq_spectralHol
 info: AssistedBiasEntropy.lean:503:0: 'AssistedBiasEntropy.spectralHolevo_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AssistedBiasEntropy.lean:505:0: 'AssistedBiasEntropy.loss_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: AssistedBiasEntropy.lean:507:0: 'AssistedBiasEntropy.assisted_prior_entropy_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [7363/7373] Built CoveringRisk (14s)
-info: CoveringRisk.lean:350:0: 'CoveringRisk.effect_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CoveringRisk.lean:351:0: 'CoveringRisk.optimized_effect_risk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CoveringRisk.lean:352:0: 'CoveringRisk.clipping_preserves_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CoveringRisk.lean:353:0: 'CoveringRisk.quadratic_risk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CoveringRisk.lean:354:0: 'CoveringRisk.hermitian_risk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CoveringRisk.lean:355:0: 'CoveringRisk.qfi_stability_of_risk_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [7365/7373] Built MetrologyCore.SLDExistenceAttainment (5.2s)
-ℹ [7366/7373] Built OneSiteSLD (20s)
+ℹ [7356/7387] Replayed MetrologyCore.FlaggedSLD
+info: MetrologyCore/FlaggedSLD.lean:169:0: 'FlaggedSLD.flaggedSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MetrologyCore/FlaggedSLD.lean:170:0: 'FlaggedSLD.flaggedInformation_of_isSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MetrologyCore/FlaggedSLD.lean:171:0: 'FlaggedSLD.information_eq_of_isSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MetrologyCore/FlaggedSLD.lean:172:0: 'FlaggedSLD.weighted_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MetrologyCore/FlaggedSLD.lean:173:0: 'FlaggedSLD.spectralSLD_isSLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7357/7387] Replayed MetrologyCore.KernelTangent
+info: MetrologyCore/KernelTangent.lean:108:0: 'KernelTangent.quadratic_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MetrologyCore/KernelTangent.lean:109:0: 'KernelTangent.cross_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MetrologyCore/KernelTangent.lean:110:0: 'KernelTangent.tangent_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MetrologyCore/KernelTangent.lean:111:0: 'KernelTangent.entry_eq_zero_of_eigenvalue_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7358/7387] Replayed ColdWindow
+info: ColdWindow.lean:209:0: 'ColdWindow.coldWindow_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ColdWindow.lean:210:0: 'ColdWindow.coldWindow_at_hStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ColdWindow.lean:211:0: 'ColdWindow.positive_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ColdWindow.lean:212:0: 'ColdWindow.positive_window_of_entropy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ColdWindow.lean:213:0: 'ColdWindow.relative_loss_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ColdWindow.lean:214:0: 'ColdWindow.paper_relative_loss_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7361/7387] Replayed OneSiteSLD
 info: OneSiteSLD.lean:466:0: 'WarmOneSite.noJumpState_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: OneSiteSLD.lean:467:0: 'WarmOneSite.noJumpTangent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: OneSiteSLD.lean:468:0: 'WarmOneSite.noJumpSLD_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -58,12 +57,17 @@ info: OneSiteSLD.lean:477:0: 'WarmOneSite.maximizingGround_interior' depends on 
 info: OneSiteSLD.lean:479:0: 'WarmOneSite.population_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: OneSiteSLD.lean:481:0: 'WarmOneSite.noJump_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: OneSiteSLD.lean:482:0: 'WarmOneSite.bathState_trace_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [7368/7373] Built BathSpectrum (7.6s)
+ℹ [7363/7387] Replayed BathSpectrum
 info: BathSpectrum.lean:121:0: 'WarmBathSpectrum.bath_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: BathSpectrum.lean:122:0: 'WarmBathSpectrum.entropy_expression' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: BathSpectrum.lean:124:0: 'WarmBathSpectrum.bath_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: BathSpectrum.lean:125:0: 'WarmBathSpectrum.physical_prior_entropy_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [7370/7373] Built FiniteFisher (14s)
+ℹ [7365/7387] Replayed Attain
+info: Attain.lean:89:0: 'WarmComplementary.exists_purification_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7367/7387] Replayed ListRisk
+info: ListRisk.lean:119:0: 'ListRisk.residual_trace_eq_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListRisk.lean:120:0: 'ListRisk.gaugeValues_eq_riskValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7372/7387] Replayed FiniteFisher
 info: FiniteFisher.lean:353:0: 'WarmComplementary.scoreObjective_max' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: FiniteFisher.lean:354:0: 'WarmComplementary.moment_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: FiniteFisher.lean:355:0: 'WarmComplementary.tangent_zero_at_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -78,11 +82,61 @@ info: FiniteFisher.lean:365:0: 'WarmComplementary.hermitian_gauge_risk_isLeast_o
 info: FiniteFisher.lean:367:0: 'WarmComplementary.sld_le_four_hermitian_gauge_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: FiniteFisher.lean:368:0: 'WarmComplementary.operationalInfo_eq_four_inf_gauge_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: FiniteFisher.lean:369:0: 'WarmComplementary.phase_tangent_eq_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [7372/7373] Built ListRiskQFI (6.2s)
+ℹ [7374/7387] Replayed ListRiskQFI
 info: ListRiskQFI.lean:98:0: 'ListRisk.operationalInfo_eq_four_listRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ListRiskQFI.lean:99:0: 'ListRisk.phaseReceiver_eq_four_listRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (7373 jobs).
-Command: ./check.sh
+ℹ [7376/7387] Replayed FiniteListRisk
+info: FiniteListRisk.lean:273:0: 'FiniteListRisk.mixture_le_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteListRisk.lean:274:0: 'FiniteListRisk.risk_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteListRisk.lean:275:0: 'FiniteListRisk.risk_le_symmetrized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteListRisk.lean:276:0: 'FiniteListRisk.group_objective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteListRisk.lean:277:0: 'FiniteListRisk.listRisk_eq_countRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteListRisk.lean:278:0: 'FiniteListRisk.listRisk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteListRisk.lean:280:0: 'FiniteListRisk.optimizedRisk_eq_listRiskValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteListRisk.lean:281:0: 'FiniteListRisk.purificationRisk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteListRisk.lean:282:0: 'FiniteListRisk.bathCost_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteListRisk.lean:283:0: 'FiniteListRisk.bathRisk_le_symmetrized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteListRisk.lean:284:0: 'FiniteListRisk.optimizedObjective_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteListRisk.lean:285:0: 'FiniteListRisk.information_lower_of_residual_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7378/7387] Replayed FixedPopulationGauge
+info: FixedPopulationGauge.lean:295:0: 'WarmFixedPopulationGauge.reducedGauge_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedPopulationGauge.lean:296:0: 'WarmFixedPopulationGauge.thermalColumns_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedPopulationGauge.lean:297:0: 'WarmFixedPopulationGauge.thermalReducedGauge_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedPopulationGauge.lean:298:0: 'WarmFixedPopulationGauge.exists_symmetric_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedPopulationGauge.lean:299:0: 'WarmFixedPopulationGauge.thermalBlockGauge_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7380/7387] Replayed OccupationTransfer
+info: OccupationTransfer.lean:222:0: 'OccupationTransfer.groundTotal_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OccupationTransfer.lean:223:0: 'OccupationTransfer.merged_groundTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OccupationTransfer.lean:224:0: 'OccupationTransfer.same_shell_mass_groundTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OccupationTransfer.lean:225:0: 'OccupationTransfer.exists_normalized_merged_amplitudes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OccupationTransfer.lean:226:0: 'OccupationTransfer.exact_charged_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OccupationTransfer.lean:227:0: 'OccupationTransfer.exists_pure_exact_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OccupationTransfer.lean:228:0: 'OccupationTransfer.exact_mean_tiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7382/7387] Replayed FlaggedPopulation
+info: FlaggedPopulation.lean:226:0: 'WarmFlaggedPopulation.sensorReduction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlaggedPopulation.lean:227:0: 'WarmFlaggedPopulation.perturbationCode_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlaggedPopulation.lean:228:0: 'WarmFlaggedPopulation.sensorReduction_perturbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlaggedPopulation.lean:229:0: 'WarmFlaggedPopulation.preTilt_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlaggedPopulation.lean:230:0: 'WarmFlaggedPopulation.preTilt_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlaggedPopulation.lean:231:0: 'WarmFlaggedPopulation.sensorReduction_preTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlaggedPopulation.lean:232:0: 'WarmFlaggedPopulation.terminalRotation_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlaggedPopulation.lean:233:0: 'WarmFlaggedPopulation.recoveredCoherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlaggedPopulation.lean:234:0: 'WarmFlaggedPopulation.recoveredTangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlaggedPopulation.lean:235:0: 'WarmFlaggedPopulation.measuredLeadingQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7384/7387] Replayed ThermalGaugeReduction
+info: ThermalGaugeReduction.lean:189:0: 'WarmThermalGaugeReduction.projection_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalGaugeReduction.lean:190:0: 'WarmThermalGaugeReduction.projection_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalGaugeReduction.lean:191:0: 'WarmThermalGaugeReduction.columns_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalGaugeReduction.lean:192:0: 'WarmThermalGaugeReduction.thermal_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7386/7387] Built ThermalGaugeMinimum (9.1s)
+info: ThermalGaugeMinimum.lean:264:0: 'WarmThermalGaugeMinimum.thermalGauge_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalGaugeMinimum.lean:265:0: 'WarmThermalGaugeMinimum.operatorBeta_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalGaugeMinimum.lean:266:0: 'WarmThermalGaugeMinimum.operatorCost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalGaugeMinimum.lean:267:0: 'WarmThermalGaugeMinimum.thermalOperatorGauge_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThermalGaugeMinimum.lean:268:0: 'WarmThermalGaugeMinimum.thermalFisherGauge_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7387 jobs).
+
+Command: bash check.sh
 Mathlib revision: f897ebcf72cd16f89ab4577d0c826cd14afaafc7
 055e099738cb25e4f51cdfa883c9f2af5df48e57255c861efa59016362e8a576  OneSiteSLD.lean
 0e6b84d6fbf0fbb96d2b38174fd5ed5e9bfb523524c98ea49bbd573c9284b228  BumpRisk.lean
@@ -98,6 +152,13 @@ cad4f53bd0057163ac525831a894a6f82981f963fccd98faf6715579523afdf4  MetrologyCore/
 d47f187e1ef733ababf9431d0cd5f3ba6f8ff40200071792d33ed29e12734609  ListRisk.lean
 3d755dea7766a76f9e33f49ae39a3c5584e1d8e10238a336e067da8f6dcdc1da  FiniteFisher.lean
 e48cd23b85bfe776cb5aa158a6c091a0756b0e39b352005bd5c7cbcb52f5983e  ListRiskQFI.lean
+69afdd179dc058f93e8290b4cae8cc5701ac6d47e70c09e6708cc20682eb31a0  FiniteListRisk.lean
+ab67624f1e82ec2cae5b1471f007be6da24f7b81174365d52bedfb8cc4d51a65  ColdWindow.lean
+a03502479bd68ee8933b892cb705a643cb7cda1ebd7f6a4cf876519257c943b2  FixedPopulationGauge.lean
+34c17a309993a6dd65ed3b5409204be9217b9c5640e6d7a1543f9142d31afb29  OccupationTransfer.lean
+3aec82623a4aeafee229db3586df64030711cd23ef6f865fdcfa12e5f4ae68f1  FlaggedPopulation.lean
+9424cda8e0df9748f5c93b6b3de335a6eca85d8b918465980781cafa19ce89c8  ThermalGaugeReduction.lean
+8b807b0d372a517745dfa8c1a09d5b2ac3740601434caba62caf95adc657de72  ThermalGaugeMinimum.lean
 Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
 Command: lake env lean --trust=0 -DwarningAsError=true OneSiteSLD.lean
 'WarmOneSite.noJumpState_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -181,4 +242,60 @@ Command: lake env lean --trust=0 -DwarningAsError=true FiniteFisher.lean
 Command: lake env lean --trust=0 -DwarningAsError=true ListRiskQFI.lean
 'ListRisk.operationalInfo_eq_four_listRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ListRisk.phaseReceiver_eq_four_listRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true FiniteListRisk.lean
+'FiniteListRisk.mixture_le_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteListRisk.risk_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteListRisk.risk_le_symmetrized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteListRisk.group_objective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteListRisk.listRisk_eq_countRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteListRisk.listRisk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteListRisk.optimizedRisk_eq_listRiskValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteListRisk.purificationRisk_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteListRisk.bathCost_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteListRisk.bathRisk_le_symmetrized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteListRisk.optimizedObjective_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteListRisk.information_lower_of_residual_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true ColdWindow.lean
+'ColdWindow.coldWindow_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColdWindow.coldWindow_at_hStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColdWindow.positive_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColdWindow.positive_window_of_entropy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColdWindow.relative_loss_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColdWindow.paper_relative_loss_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true FixedPopulationGauge.lean
+'WarmFixedPopulationGauge.reducedGauge_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmFixedPopulationGauge.thermalColumns_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmFixedPopulationGauge.thermalReducedGauge_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmFixedPopulationGauge.exists_symmetric_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmFixedPopulationGauge.thermalBlockGauge_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true OccupationTransfer.lean
+'OccupationTransfer.groundTotal_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OccupationTransfer.merged_groundTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OccupationTransfer.same_shell_mass_groundTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OccupationTransfer.exists_normalized_merged_amplitudes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OccupationTransfer.exact_charged_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OccupationTransfer.exists_pure_exact_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OccupationTransfer.exact_mean_tiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true FlaggedPopulation.lean
+'WarmFlaggedPopulation.sensorReduction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmFlaggedPopulation.perturbationCode_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmFlaggedPopulation.sensorReduction_perturbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmFlaggedPopulation.preTilt_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmFlaggedPopulation.preTilt_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmFlaggedPopulation.sensorReduction_preTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmFlaggedPopulation.terminalRotation_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmFlaggedPopulation.recoveredCoherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmFlaggedPopulation.recoveredTangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmFlaggedPopulation.measuredLeadingQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true ThermalGaugeReduction.lean
+'WarmThermalGaugeReduction.projection_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmThermalGaugeReduction.projection_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmThermalGaugeReduction.columns_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmThermalGaugeReduction.thermal_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env lean --trust=0 -DwarningAsError=true ThermalGaugeMinimum.lean
+'WarmThermalGaugeMinimum.thermalGauge_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmThermalGaugeMinimum.operatorBeta_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmThermalGaugeMinimum.operatorCost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmThermalGaugeMinimum.thermalOperatorGauge_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WarmThermalGaugeMinimum.thermalFisherGauge_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
 Strict check passed. All reported dependencies are standard Lean axioms.

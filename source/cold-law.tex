@@ -1,0 +1,124 @@
+\section{Exact rate near the cold bath}
+\label{cold:section}
+
+Let \(h\) be the ground-state probability of the binary input \(X\).
+The two receiver output states are diagonal in the computational basis,
+so measuring that basis gives \(I(X;Y)=\chi(X;B)\). Write \(E\) for the
+complementary output of a Stinespring isometry, including the purification
+of the thermal mixture. For each pure input letter the joint state on
+\(BE\) is pure, so the two conditional entropies agree. Purify the diagonal
+input with \(\sqrt h\,|00\rangle+\sqrt{1-h}\,|11\rangle\), where \(R\)
+denotes its purifying qubit. The average bath state then has entropy
+\(S(BR)\). Thus the receiver-minus-bath window is
+\begin{equation}
+ W_\nu(h):=I(X;Y)-\chi(X;E)=S(B)-S(BR).
+ \label{cold:window}
+\end{equation}
+Condition~\eqref{eq:coding-window} is \(W_\nu(h_*)>0\). The entropies
+are in bits. The register \(R\) here serves only to compute them.
+
+At \(\nu=0\) the excited-state probabilities of the receiver and the
+two-level bath are respectively \(\eta(1-h)\) and \(p(1-h)\). With \(H_2\)
+the binary entropy function,
+\begin{equation}
+ W_0(h)=H_2\bigl(\eta(1-h)\bigr)-H_2\bigl(p(1-h)\bigr).
+ \label{cold:zero}
+\end{equation}
+Since \(H_2(\eta)=H_2(p)\) and \(H_2'(x)=\log_2[(1-x)/x]\),
+\(W_0(0)=0\) and \(W'_0(0)=(\eta+p)\log_2(\eta/p)=\log_2(\eta/p)\).
+For \(0<p<1/2\) the arguments of \(H_2\) lie in \([p/2,1-p]\)
+when \(0\le h\le1/2\), so \(W_0(h)=h\log_2(\eta/p)+O_p(h^2)\).
+
+\paragraph{The zero-temperature endpoint.}
+In the minimal bath basis the cold isometry has
+\(V|0\rangle=|00\rangle\) and
+\(V|1\rangle=\sqrt\eta\,|10\rangle+\sqrt p\,|01\rangle\).
+The gauge \(H=\operatorname{diag}(0,1/p)\) in
+Eq.~\eqref{cv:localgauge} gives \(\beta=0\) and
+\(\alpha=(\eta/p)|1\rangle\langle1|\), so the rate is at most
+\(4\eta/p\). By the positive derivative of \(W_0\) at zero,
+fix any sufficiently small \(h>0\). The explicit recovery of
+Sec.~\ref{sec:fixed-occupation} applies with \(u=0\), \(d=p\)
+and \(E_0-\eta=ph>0\). Taking the logical block size large
+at each nonzero perturbation and then decreasing the perturbation
+gives finite assisted blocks of rate approaching
+\(4\eta(1-h)/p\) and mean approaching \(h\).
+For a central type of ground fraction \(t\), the bath mixture is
+\(\sigma_t=\operatorname{diag}(1-p(1-t),p(1-t))\).
+Its eigenvalues are uniformly positive on a compact window
+interval about \(h\), so the covering estimate applies also
+to the pure bath state for input \(0\).
+The receiver packing bound allows the zero upward transition.
+Phase covariance and the diagonal pullback of computational
+projectors follow from the displayed isometry, so the terminal
+transfer bound~\eqref{eq:coding-window-transfer} applies.
+Repeat each eligible finite block before increasing its size
+and use the count-preserving lists and occupation correction of
+Sec.~\ref{sec:fixed-occupation}. This gives a fully exposed rate
+of at least \(4\eta(1-h)/p\). Letting \(h\downarrow0\) last
+recovers \(R_p(0)=C_p=4\eta/p\) for \(0<p<1/2\)~\cite{pirinen}.
+
+Generalized amplitude damping is the mixture of cold damping and its
+excitation-reversed channel with weights \(1-\nu,\nu\)~\cite{khatri}.
+Both the receiver state and the joint state on \(BR\) are corresponding
+mixtures on fixed dimensions \(2\) and \(4\). For any two states the
+entropy of their mixture exceeds the averaged entropies by a number
+between zero and \(H_2(\nu)\), by concavity and the entropy bound for
+a classical mixture. The change from the first state's entropy is
+therefore bounded in absolute value by \(\nu\log_2 d+H_2(\nu)\)
+in dimension \(d\), including at a change of rank. Applying this bound
+to the two terms in Eq.~\eqref{cold:window} gives
+\[
+ |W_\nu(h)-W_0(h)|\le 3\nu+2H_2(\nu).
+\]
+Since \(h_*=\sqrt{\nu}+O(\nu)\) in Eq.~\eqref{cv:assisted}, we obtain
+\begin{equation}
+ W_\nu(h_*)=\sqrt{\nu}\,\log_2(\eta/p)
+       +O_p\bigl(\nu\log(1/\nu)\bigr).
+ \label{cold:positive}
+\end{equation}
+The leading coefficient is positive for each fixed \(0<p<1/2\).
+Consequently there is a \(\nu_0(p)>0\) such that \(W_\nu(h_*)>0\)
+for every \(0<\nu<\nu_0(p)\).
+
+Equation~\eqref{bc:rate} now gives \(R_p(\nu)=A_p(\nu)\) on that
+interval. The coding argument first takes the number of copies of a
+fixed assisted block to infinity at fixed bath, then takes the block
+size to infinity along the assisted sequence. The relative loss from
+the cold rate is
+\begin{equation}
+ 1-\frac{R_p(\nu)}{C_p}
+   =\frac{2\sqrt{\nu(1-\nu)}}{1+2\sqrt{\nu(1-\nu)}}
+   =2\sqrt{\nu}+O(\nu).
+ \label{cold:loss}
+\end{equation}
+This proves the cold-limit law in Theorem~\ref{main}. The earlier
+warm preprint bounded the same fully exposed loss above and below at
+order \(\sqrt{\nu}\)~\cite{warmv2}. The exact coefficient here concerns
+fixed relaxation followed by the cold limit of the many-wire optimum.
+The convergence can depend on \(p\) and \(\nu\), and the half-damping
+boundary \(p=1/2\) is outside the result.
+
+\paragraph{Example at five percent bath excitation.}
+\label{cold:example}
+At \(p=2/5\) and \(\nu=1/20\), one can test the strict condition
+directly. Set \(u=p\nu\), \(d=p(1-\nu)\) and \(h=h_*=1/(1+\sqrt{19})\).
+The receiver excited population is \(q=hu+(1-h)(1-d)\).
+The spectrum of \(BR\) consists of \(hu\), \((1-h)d\) and the two
+eigenvalues of
+\[
+ \begin{pmatrix}
+ h(1-u) & \sqrt{\eta h(1-h)}\\
+ \sqrt{\eta h(1-h)} & (1-h)(1-d)
+ \end{pmatrix}.
+\]
+Thus Eq.~\eqref{cold:window} is \(H_2(q)\) minus the entropy of
+these four eigenvalues. Outward interval evaluation gives
+\(0.05719123884690550<W_\nu(h_*)<0.05719123884690551\) bits per wire.
+The positive window therefore gives the exact asymptotic rate
+\[
+ R_{2/5}(1/20)=\frac{60}{10+\sqrt{19}}
+              \simeq 4.17859
+\]
+in local phase information per physical qubit. This example certifies
+one operating point and supplies no endpoint for the equality region.

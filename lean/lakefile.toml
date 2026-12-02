@@ -1,6 +1,6 @@
 name = "warm_phase_sensing"
 version = "0.1.0"
-defaultTargets = ["OneSiteSLD", "BumpRisk", "CoveringRisk", "AssistedBiasEntropy", "BathSpectrum", "Attain", "ListRisk", "FiniteFisher", "ListRiskQFI"]
+defaultTargets = ["OneSiteSLD", "BumpRisk", "CoveringRisk", "AssistedBiasEntropy", "BathSpectrum", "Attain", "ListRisk", "FiniteFisher", "ListRiskQFI", "FiniteListRisk", "ColdWindow", "FixedPopulationGauge", "OccupationTransfer", "FlaggedPopulation", "ThermalGaugeReduction", "ThermalGaugeMinimum"]
 
 [[require]]
 name = "mathlib"
@@ -37,3 +37,24 @@ name = "FiniteFisher"
 
 [[lean_lib]]
 name = "ListRiskQFI"
+
+[[lean_lib]]
+name = "FiniteListRisk"
+
+[[lean_lib]]
+name = "ColdWindow"
+
+[[lean_lib]]
+name = "FixedPopulationGauge"
+
+[[lean_lib]]
+name = "OccupationTransfer"
+
+[[lean_lib]]
+name = "FlaggedPopulation"
+
+[[lean_lib]]
+name = "ThermalGaugeReduction"
+
+[[lean_lib]]
+name = "ThermalGaugeMinimum"
