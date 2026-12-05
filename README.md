@@ -4,10 +4,6 @@ Erno Pirinen · 2 December 2026 · Edition 3.0.0
 
 For a prescribed mean ground occupation, fully exposed probes attain the assisted rate at that occupation whenever a computational word has a strict receiver-over-bath information advantage. At fixed total relaxation below one half, fully exposed parallel sensors reach the ideal passive-reference phase information per qubit for every sufficiently small positive bath population. Their loss relative to the cold limit is twice the square root of the bath population to leading order. One independently certified operating point is total relaxation 0.4 and bath population 0.05. Its exact asymptotic rate is approximately 4.178593. The finite squeezed-pair readout in the paper guarantees 1.99484 per qubit at the same operating point.
 
-![Two-panel comic strip titled "Alice, Bob & Friends: Warm Phase Sensing": Panel 1 (SQUARE-ROOT THERMAL LOSS) shows Maxwell's Demon turning up a Bath nu > 0 dial beside a chalkboard plot showing Loss ~ 2 sqrt(nu) rising steeply above linear nu while Eve points out the square-root scaling; Panel 2 (FULLY EXPOSED PROBES) shows Alice, Bob, and Victor (holding a certified checkmark clipboard) beside fully exposed parallel probes in a warm cloud (p = 0.4, nu = 0.05) and a monitor reading Limit approx 4.18 and Finite pair: 1.995, noting that fully exposed parallel probes reach the passive-reference limit.](comic/warm-phase-sensing.png)
-
-*AI-generated illustration of the result (not part of the paper) — see [Edition v3.0.0](https://github.com/eprnn/warm-phase-sensing/releases/tag/v3.0.0) and [Zenodo](https://doi.org/10.5281/zenodo.24739901).*
-
 - [Paper PDF](warm-phase-sensing.pdf)
 - [Source-and-checks archive](warm-phase-sensing-source-and-checks.zip)
 - [Cite this edition](https://doi.org/10.5281/zenodo.24739901)
