@@ -6,7 +6,7 @@ This preprint updates the layout, AI contributions and verification statement. I
 
 **Attaining the passive-reference limit in thermal phase sensing with fully exposed probes** · v3.0.1
 
-[PDF](editions/v3.0.1/warm-phase-sensing.pdf) · [Source](editions/v3.0.1/paper-source.zip) · [Changes](editions/v3.0.1/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/warm-phase-sensing/releases/tag/v3.0.1) · [Paper page](https://ernopirinen.com/research/warm-phase-sensing/)
+[PDF](editions/v3.0.1/warm-phase-sensing.pdf) · [Source](editions/v3.0.1/paper-source.zip) · [Changes](editions/v3.0.1/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/warm-phase-sensing/releases/tag/v3.0.1) · [Paper page](https://ernopirinen.com/research/warm-phase-sensing/) · [Zenodo](https://doi.org/10.5281/zenodo.25127709)
 
 ## Research and earlier materials
 
