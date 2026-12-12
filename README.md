@@ -1,5 +1,15 @@
 # Attaining the passive-reference limit in thermal phase sensing with fully exposed probes
 
+## Revised preprint · 12 December 2026
+
+This preprint updates the layout, AI contributions and verification statement. It has not been peer reviewed.
+
+**Attaining the passive-reference limit in thermal phase sensing with fully exposed probes** · v3.0.1
+
+[PDF](editions/v3.0.1/warm-phase-sensing.pdf) · [Source](editions/v3.0.1/paper-source.zip) · [Changes](editions/v3.0.1/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/warm-phase-sensing/releases/tag/v3.0.1) · [Paper page](https://ernopirinen.com/research/warm-phase-sensing/)
+
+## Research and earlier materials
+
 Erno Pirinen · 2 December 2026 · Edition 3.0.0
 
 For a prescribed mean ground occupation, fully exposed probes attain the assisted rate at that occupation whenever a computational word has a strict receiver-over-bath information advantage. At fixed total relaxation below one half, fully exposed parallel sensors reach the ideal passive-reference phase information per qubit for every sufficiently small positive bath population. Their loss relative to the cold limit is twice the square root of the bath population to leading order. One independently certified operating point is total relaxation 0.4 and bath population 0.05. Its exact asymptotic rate is approximately 4.178593. The finite squeezed-pair readout in the paper guarantees 1.99484 per qubit at the same operating point.
